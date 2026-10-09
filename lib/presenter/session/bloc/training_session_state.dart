@@ -1,0 +1,32 @@
+part of 'training_session_bloc.dart';
+
+@freezed
+abstract class StreakDay with _$StreakDay {
+  const factory StreakDay({
+    required DateTime date,
+    required bool trained,
+    required bool isToday,
+  }) = _StreakDay;
+}
+
+@freezed
+sealed class TrainingSessionState with _$TrainingSessionState {
+  const factory TrainingSessionState.loading() = _SessionLoading;
+  const factory TrainingSessionState.empty({WordClass? wordClass}) =
+      _SessionEmpty;
+  const factory TrainingSessionState.inProgress({
+    required List<Word> words,
+    required int index,
+    required bool isFlipped,
+    required List<bool> answers,
+    String? trainingId,
+  }) = _SessionInProgress;
+  const factory TrainingSessionState.finished({
+    required int total,
+    required int remembered,
+    required List<Word> toReview,
+    required int streak,
+    required List<StreakDay> lastDays,
+    String? trainingId,
+  }) = _SessionFinished;
+}

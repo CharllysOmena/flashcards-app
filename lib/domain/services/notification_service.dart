@@ -9,7 +9,11 @@ abstract class NotificationService {
 
   Future<bool> requestPermission();
 
-  Future<void> scheduleTraining(Training training, {required int wordCount});
+  Future<void> scheduleTraining(
+    Training training, {
+    required int wordCount,
+    required String languageLabel,
+  });
 
   Future<void> cancelTraining(String trainingId);
 

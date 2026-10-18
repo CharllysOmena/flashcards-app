@@ -12,6 +12,8 @@ sealed class TrainingFormEvent with _$TrainingFormEvent {
   const factory TrainingFormEvent.weekdaysSelected() = _WeekdaysSelected;
   const factory TrainingFormEvent.wordClassChanged(WordClass? wordClass) =
       _WordClassChanged;
+  const factory TrainingFormEvent.languageChanged(Language language) =
+      _LanguageChanged;
   const factory TrainingFormEvent.countIncremented() = _CountIncremented;
   const factory TrainingFormEvent.countDecremented() = _CountDecremented;
   const factory TrainingFormEvent.submitted() = _TrainingFormSubmitted;

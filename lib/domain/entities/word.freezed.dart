@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Word {
 
- String get id; String get term; String get translation; DateTime get createdAt; WordClass? get wordClass; WordResult? get lastResult;
+ String get id; String get term; String get translation; DateTime get createdAt; Language get language; WordClass? get wordClass; WordResult? get lastResult;
 /// Create a copy of Word
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $WordCopyWith<Word> get copyWith => _$WordCopyWithImpl<Word>(this as Word, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Word;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Word&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.term, _this.term) || other.term == _this.term)&&(identical(other.translation, _this.translation) || other.translation == _this.translation)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.wordClass, _this.wordClass) || other.wordClass == _this.wordClass)&&(identical(other.lastResult, _this.lastResult) || other.lastResult == _this.lastResult));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Word&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.term, _this.term) || other.term == _this.term)&&(identical(other.translation, _this.translation) || other.translation == _this.translation)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.wordClass, _this.wordClass) || other.wordClass == _this.wordClass)&&(identical(other.lastResult, _this.lastResult) || other.lastResult == _this.lastResult));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Word;
-  return Object.hash(runtimeType,_this.id,_this.term,_this.translation,_this.createdAt,_this.wordClass,_this.lastResult);
+  return Object.hash(runtimeType,_this.id,_this.term,_this.translation,_this.createdAt,_this.language,_this.wordClass,_this.lastResult);
 }
 
 @override
 String toString() {
   final _this = this as Word;
-  return 'Word(id: ${_this.id}, term: ${_this.term}, translation: ${_this.translation}, createdAt: ${_this.createdAt}, wordClass: ${_this.wordClass}, lastResult: ${_this.lastResult})';
+  return 'Word(id: ${_this.id}, term: ${_this.term}, translation: ${_this.translation}, createdAt: ${_this.createdAt}, language: ${_this.language}, wordClass: ${_this.wordClass}, lastResult: ${_this.lastResult})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $WordCopyWith<$Res>  {
   factory $WordCopyWith(Word value, $Res Function(Word) _then) = _$WordCopyWithImpl;
 @useResult
 $Res call({
- String id, String term, String translation, DateTime createdAt, WordClass? wordClass, WordResult? lastResult
+ String id, String term, String translation, DateTime createdAt, Language language, WordClass? wordClass, WordResult? lastResult
 });
 
 
@@ -68,13 +68,14 @@ class _$WordCopyWithImpl<$Res>
 
 /// Create a copy of Word
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? term = null,Object? translation = null,Object? createdAt = null,Object? wordClass = freezed,Object? lastResult = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? term = null,Object? translation = null,Object? createdAt = null,Object? language = null,Object? wordClass = freezed,Object? lastResult = freezed,}) {
   return _then(Word(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,term: null == term ? _self.term : term // ignore: cast_nullable_to_non_nullable
 as String,translation: null == translation ? _self.translation : translation // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
+as DateTime,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
 as WordClass?,lastResult: freezed == lastResult ? _self.lastResult : lastResult // ignore: cast_nullable_to_non_nullable
 as WordResult?,
   ));
@@ -161,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String term,  String translation,  DateTime createdAt,  WordClass? wordClass,  WordResult? lastResult)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String term,  String translation,  DateTime createdAt,  Language language,  WordClass? wordClass,  WordResult? lastResult)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Word() when $default != null:
-return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.wordClass,_that.lastResult);case _:
+return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.language,_that.wordClass,_that.lastResult);case _:
   return orElse();
 
 }
@@ -182,10 +183,10 @@ return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.word
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String term,  String translation,  DateTime createdAt,  WordClass? wordClass,  WordResult? lastResult)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String term,  String translation,  DateTime createdAt,  Language language,  WordClass? wordClass,  WordResult? lastResult)  $default,) {final _that = this;
 switch (_that) {
 case _Word():
-return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.wordClass,_that.lastResult);case _:
+return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.language,_that.wordClass,_that.lastResult);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +203,10 @@ return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.word
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String term,  String translation,  DateTime createdAt,  WordClass? wordClass,  WordResult? lastResult)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String term,  String translation,  DateTime createdAt,  Language language,  WordClass? wordClass,  WordResult? lastResult)?  $default,) {final _that = this;
 switch (_that) {
 case _Word() when $default != null:
-return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.wordClass,_that.lastResult);case _:
+return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.language,_that.wordClass,_that.lastResult);case _:
   return null;
 
 }
@@ -217,13 +218,14 @@ return $default(_that.id,_that.term,_that.translation,_that.createdAt,_that.word
 
 
 class _Word implements Word {
-  const _Word({required this.id, required this.term, required this.translation, required this.createdAt, this.wordClass, this.lastResult});
+  const _Word({required this.id, required this.term, required this.translation, required this.createdAt, required this.language, this.wordClass, this.lastResult});
   
 
 @override final  String id;
 @override final  String term;
 @override final  String translation;
 @override final  DateTime createdAt;
+@override final  Language language;
 @override final  WordClass? wordClass;
 @override final  WordResult? lastResult;
 
@@ -237,18 +239,18 @@ _$WordCopyWith<_Word> get copyWith => __$WordCopyWithImpl<_Word>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Word&&(identical(other.id, id) || other.id == id)&&(identical(other.term, term) || other.term == term)&&(identical(other.translation, translation) || other.translation == translation)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass)&&(identical(other.lastResult, lastResult) || other.lastResult == lastResult));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Word&&(identical(other.id, id) || other.id == id)&&(identical(other.term, term) || other.term == term)&&(identical(other.translation, translation) || other.translation == translation)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.language, language) || other.language == language)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass)&&(identical(other.lastResult, lastResult) || other.lastResult == lastResult));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,term,translation,createdAt,wordClass,lastResult);
+    return Object.hash(runtimeType,id,term,translation,createdAt,language,wordClass,lastResult);
 }
 
 @override
 String toString() {
-    return 'Word(id: $id, term: $term, translation: $translation, createdAt: $createdAt, wordClass: $wordClass, lastResult: $lastResult)';
+    return 'Word(id: $id, term: $term, translation: $translation, createdAt: $createdAt, language: $language, wordClass: $wordClass, lastResult: $lastResult)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$WordCopyWith<$Res> implements $WordCopyWith<$Res> {
   factory _$WordCopyWith(_Word value, $Res Function(_Word) _then) = __$WordCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String term, String translation, DateTime createdAt, WordClass? wordClass, WordResult? lastResult
+ String id, String term, String translation, DateTime createdAt, Language language, WordClass? wordClass, WordResult? lastResult
 });
 
 
@@ -276,13 +278,14 @@ class __$WordCopyWithImpl<$Res>
 
 /// Create a copy of Word
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? term = null,Object? translation = null,Object? createdAt = null,Object? wordClass = freezed,Object? lastResult = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? term = null,Object? translation = null,Object? createdAt = null,Object? language = null,Object? wordClass = freezed,Object? lastResult = freezed,}) {
   return _then(_Word(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,term: null == term ? _self.term : term // ignore: cast_nullable_to_non_nullable
 as String,translation: null == translation ? _self.translation : translation // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
+as DateTime,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
 as WordClass?,lastResult: freezed == lastResult ? _self.lastResult : lastResult // ignore: cast_nullable_to_non_nullable
 as WordResult?,
   ));

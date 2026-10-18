@@ -56,7 +56,7 @@ extension TrainingFormEventPatterns on TrainingFormEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _TrainingFormStarted value)?  started,TResult Function( _TimeChanged value)?  timeChanged,TResult Function( _WeekdayToggled value)?  weekdayToggled,TResult Function( _AllDaysSelected value)?  allDaysSelected,TResult Function( _WeekdaysSelected value)?  weekdaysSelected,TResult Function( _WordClassChanged value)?  wordClassChanged,TResult Function( _CountIncremented value)?  countIncremented,TResult Function( _CountDecremented value)?  countDecremented,TResult Function( _TrainingFormSubmitted value)?  submitted,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _TrainingFormStarted value)?  started,TResult Function( _TimeChanged value)?  timeChanged,TResult Function( _WeekdayToggled value)?  weekdayToggled,TResult Function( _AllDaysSelected value)?  allDaysSelected,TResult Function( _WeekdaysSelected value)?  weekdaysSelected,TResult Function( _WordClassChanged value)?  wordClassChanged,TResult Function( _LanguageChanged value)?  languageChanged,TResult Function( _CountIncremented value)?  countIncremented,TResult Function( _CountDecremented value)?  countDecremented,TResult Function( _TrainingFormSubmitted value)?  submitted,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _TrainingFormStarted() when started != null:
@@ -65,7 +65,8 @@ return timeChanged(_that);case _WeekdayToggled() when weekdayToggled != null:
 return weekdayToggled(_that);case _AllDaysSelected() when allDaysSelected != null:
 return allDaysSelected(_that);case _WeekdaysSelected() when weekdaysSelected != null:
 return weekdaysSelected(_that);case _WordClassChanged() when wordClassChanged != null:
-return wordClassChanged(_that);case _CountIncremented() when countIncremented != null:
+return wordClassChanged(_that);case _LanguageChanged() when languageChanged != null:
+return languageChanged(_that);case _CountIncremented() when countIncremented != null:
 return countIncremented(_that);case _CountDecremented() when countDecremented != null:
 return countDecremented(_that);case _TrainingFormSubmitted() when submitted != null:
 return submitted(_that);case _:
@@ -86,7 +87,7 @@ return submitted(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _TrainingFormStarted value)  started,required TResult Function( _TimeChanged value)  timeChanged,required TResult Function( _WeekdayToggled value)  weekdayToggled,required TResult Function( _AllDaysSelected value)  allDaysSelected,required TResult Function( _WeekdaysSelected value)  weekdaysSelected,required TResult Function( _WordClassChanged value)  wordClassChanged,required TResult Function( _CountIncremented value)  countIncremented,required TResult Function( _CountDecremented value)  countDecremented,required TResult Function( _TrainingFormSubmitted value)  submitted,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _TrainingFormStarted value)  started,required TResult Function( _TimeChanged value)  timeChanged,required TResult Function( _WeekdayToggled value)  weekdayToggled,required TResult Function( _AllDaysSelected value)  allDaysSelected,required TResult Function( _WeekdaysSelected value)  weekdaysSelected,required TResult Function( _WordClassChanged value)  wordClassChanged,required TResult Function( _LanguageChanged value)  languageChanged,required TResult Function( _CountIncremented value)  countIncremented,required TResult Function( _CountDecremented value)  countDecremented,required TResult Function( _TrainingFormSubmitted value)  submitted,}){
 final _that = this;
 switch (_that) {
 case _TrainingFormStarted():
@@ -95,7 +96,8 @@ return timeChanged(_that);case _WeekdayToggled():
 return weekdayToggled(_that);case _AllDaysSelected():
 return allDaysSelected(_that);case _WeekdaysSelected():
 return weekdaysSelected(_that);case _WordClassChanged():
-return wordClassChanged(_that);case _CountIncremented():
+return wordClassChanged(_that);case _LanguageChanged():
+return languageChanged(_that);case _CountIncremented():
 return countIncremented(_that);case _CountDecremented():
 return countDecremented(_that);case _TrainingFormSubmitted():
 return submitted(_that);}
@@ -112,7 +114,7 @@ return submitted(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _TrainingFormStarted value)?  started,TResult? Function( _TimeChanged value)?  timeChanged,TResult? Function( _WeekdayToggled value)?  weekdayToggled,TResult? Function( _AllDaysSelected value)?  allDaysSelected,TResult? Function( _WeekdaysSelected value)?  weekdaysSelected,TResult? Function( _WordClassChanged value)?  wordClassChanged,TResult? Function( _CountIncremented value)?  countIncremented,TResult? Function( _CountDecremented value)?  countDecremented,TResult? Function( _TrainingFormSubmitted value)?  submitted,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _TrainingFormStarted value)?  started,TResult? Function( _TimeChanged value)?  timeChanged,TResult? Function( _WeekdayToggled value)?  weekdayToggled,TResult? Function( _AllDaysSelected value)?  allDaysSelected,TResult? Function( _WeekdaysSelected value)?  weekdaysSelected,TResult? Function( _WordClassChanged value)?  wordClassChanged,TResult? Function( _LanguageChanged value)?  languageChanged,TResult? Function( _CountIncremented value)?  countIncremented,TResult? Function( _CountDecremented value)?  countDecremented,TResult? Function( _TrainingFormSubmitted value)?  submitted,}){
 final _that = this;
 switch (_that) {
 case _TrainingFormStarted() when started != null:
@@ -121,7 +123,8 @@ return timeChanged(_that);case _WeekdayToggled() when weekdayToggled != null:
 return weekdayToggled(_that);case _AllDaysSelected() when allDaysSelected != null:
 return allDaysSelected(_that);case _WeekdaysSelected() when weekdaysSelected != null:
 return weekdaysSelected(_that);case _WordClassChanged() when wordClassChanged != null:
-return wordClassChanged(_that);case _CountIncremented() when countIncremented != null:
+return wordClassChanged(_that);case _LanguageChanged() when languageChanged != null:
+return languageChanged(_that);case _CountIncremented() when countIncremented != null:
 return countIncremented(_that);case _CountDecremented() when countDecremented != null:
 return countDecremented(_that);case _TrainingFormSubmitted() when submitted != null:
 return submitted(_that);case _:
@@ -141,7 +144,7 @@ return submitted(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? id)?  started,TResult Function( int hour,  int minute)?  timeChanged,TResult Function( int weekday)?  weekdayToggled,TResult Function()?  allDaysSelected,TResult Function()?  weekdaysSelected,TResult Function( WordClass? wordClass)?  wordClassChanged,TResult Function()?  countIncremented,TResult Function()?  countDecremented,TResult Function()?  submitted,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? id)?  started,TResult Function( int hour,  int minute)?  timeChanged,TResult Function( int weekday)?  weekdayToggled,TResult Function()?  allDaysSelected,TResult Function()?  weekdaysSelected,TResult Function( WordClass? wordClass)?  wordClassChanged,TResult Function( Language language)?  languageChanged,TResult Function()?  countIncremented,TResult Function()?  countDecremented,TResult Function()?  submitted,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TrainingFormStarted() when started != null:
 return started(_that.id);case _TimeChanged() when timeChanged != null:
@@ -149,7 +152,8 @@ return timeChanged(_that.hour,_that.minute);case _WeekdayToggled() when weekdayT
 return weekdayToggled(_that.weekday);case _AllDaysSelected() when allDaysSelected != null:
 return allDaysSelected();case _WeekdaysSelected() when weekdaysSelected != null:
 return weekdaysSelected();case _WordClassChanged() when wordClassChanged != null:
-return wordClassChanged(_that.wordClass);case _CountIncremented() when countIncremented != null:
+return wordClassChanged(_that.wordClass);case _LanguageChanged() when languageChanged != null:
+return languageChanged(_that.language);case _CountIncremented() when countIncremented != null:
 return countIncremented();case _CountDecremented() when countDecremented != null:
 return countDecremented();case _TrainingFormSubmitted() when submitted != null:
 return submitted();case _:
@@ -170,7 +174,7 @@ return submitted();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? id)  started,required TResult Function( int hour,  int minute)  timeChanged,required TResult Function( int weekday)  weekdayToggled,required TResult Function()  allDaysSelected,required TResult Function()  weekdaysSelected,required TResult Function( WordClass? wordClass)  wordClassChanged,required TResult Function()  countIncremented,required TResult Function()  countDecremented,required TResult Function()  submitted,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? id)  started,required TResult Function( int hour,  int minute)  timeChanged,required TResult Function( int weekday)  weekdayToggled,required TResult Function()  allDaysSelected,required TResult Function()  weekdaysSelected,required TResult Function( WordClass? wordClass)  wordClassChanged,required TResult Function( Language language)  languageChanged,required TResult Function()  countIncremented,required TResult Function()  countDecremented,required TResult Function()  submitted,}) {final _that = this;
 switch (_that) {
 case _TrainingFormStarted():
 return started(_that.id);case _TimeChanged():
@@ -178,7 +182,8 @@ return timeChanged(_that.hour,_that.minute);case _WeekdayToggled():
 return weekdayToggled(_that.weekday);case _AllDaysSelected():
 return allDaysSelected();case _WeekdaysSelected():
 return weekdaysSelected();case _WordClassChanged():
-return wordClassChanged(_that.wordClass);case _CountIncremented():
+return wordClassChanged(_that.wordClass);case _LanguageChanged():
+return languageChanged(_that.language);case _CountIncremented():
 return countIncremented();case _CountDecremented():
 return countDecremented();case _TrainingFormSubmitted():
 return submitted();}
@@ -195,7 +200,7 @@ return submitted();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? id)?  started,TResult? Function( int hour,  int minute)?  timeChanged,TResult? Function( int weekday)?  weekdayToggled,TResult? Function()?  allDaysSelected,TResult? Function()?  weekdaysSelected,TResult? Function( WordClass? wordClass)?  wordClassChanged,TResult? Function()?  countIncremented,TResult? Function()?  countDecremented,TResult? Function()?  submitted,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? id)?  started,TResult? Function( int hour,  int minute)?  timeChanged,TResult? Function( int weekday)?  weekdayToggled,TResult? Function()?  allDaysSelected,TResult? Function()?  weekdaysSelected,TResult? Function( WordClass? wordClass)?  wordClassChanged,TResult? Function( Language language)?  languageChanged,TResult? Function()?  countIncremented,TResult? Function()?  countDecremented,TResult? Function()?  submitted,}) {final _that = this;
 switch (_that) {
 case _TrainingFormStarted() when started != null:
 return started(_that.id);case _TimeChanged() when timeChanged != null:
@@ -203,7 +208,8 @@ return timeChanged(_that.hour,_that.minute);case _WeekdayToggled() when weekdayT
 return weekdayToggled(_that.weekday);case _AllDaysSelected() when allDaysSelected != null:
 return allDaysSelected();case _WeekdaysSelected() when weekdaysSelected != null:
 return weekdaysSelected();case _WordClassChanged() when wordClassChanged != null:
-return wordClassChanged(_that.wordClass);case _CountIncremented() when countIncremented != null:
+return wordClassChanged(_that.wordClass);case _LanguageChanged() when languageChanged != null:
+return languageChanged(_that.language);case _CountIncremented() when countIncremented != null:
 return countIncremented();case _CountDecremented() when countDecremented != null:
 return countDecremented();case _TrainingFormSubmitted() when submitted != null:
 return submitted();case _:
@@ -555,6 +561,74 @@ as WordClass?,
 /// @nodoc
 
 
+class _LanguageChanged implements TrainingFormEvent {
+  const _LanguageChanged(this.language);
+  
+
+ final  Language language;
+
+/// Create a copy of TrainingFormEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LanguageChangedCopyWith<_LanguageChanged> get copyWith => __$LanguageChangedCopyWithImpl<_LanguageChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LanguageChanged&&(identical(other.language, language) || other.language == language));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,language);
+}
+
+@override
+String toString() {
+    return 'TrainingFormEvent.languageChanged(language: $language)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LanguageChangedCopyWith<$Res> implements $TrainingFormEventCopyWith<$Res> {
+  factory _$LanguageChangedCopyWith(_LanguageChanged value, $Res Function(_LanguageChanged) _then) = __$LanguageChangedCopyWithImpl;
+@useResult
+$Res call({
+ Language language
+});
+
+
+
+
+}
+/// @nodoc
+class __$LanguageChangedCopyWithImpl<$Res>
+    implements _$LanguageChangedCopyWith<$Res> {
+  __$LanguageChangedCopyWithImpl(this._self, this._then);
+
+  final _LanguageChanged _self;
+  final $Res Function(_LanguageChanged) _then;
+
+/// Create a copy of TrainingFormEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? language = null,}) {
+  return _then(_LanguageChanged(
+null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class _CountIncremented implements TrainingFormEvent {
   const _CountIncremented();
   
@@ -651,7 +725,7 @@ String toString() {
 /// @nodoc
 mixin _$TrainingFormState {
 
- TrainingFormStatus get status; Training? get original; int get hour; int get minute; List<int> get weekdays; WordClass? get wordClass; int get wordCount; int get totalWords; bool get weekdaysInvalid;
+ TrainingFormStatus get status; Training? get original; int get hour; int get minute; List<int> get weekdays; Language get language; WordClass? get wordClass; int get wordCount; int get totalWords; bool get weekdaysInvalid;
 /// Create a copy of TrainingFormState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -663,20 +737,20 @@ $TrainingFormStateCopyWith<TrainingFormState> get copyWith => _$TrainingFormStat
 @override
 bool operator ==(Object other) {
   final _this = this as TrainingFormState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrainingFormState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.original, _this.original) || other.original == _this.original)&&(identical(other.hour, _this.hour) || other.hour == _this.hour)&&(identical(other.minute, _this.minute) || other.minute == _this.minute)&&const DeepCollectionEquality().equals(other.weekdays, _this.weekdays)&&(identical(other.wordClass, _this.wordClass) || other.wordClass == _this.wordClass)&&(identical(other.wordCount, _this.wordCount) || other.wordCount == _this.wordCount)&&(identical(other.totalWords, _this.totalWords) || other.totalWords == _this.totalWords)&&(identical(other.weekdaysInvalid, _this.weekdaysInvalid) || other.weekdaysInvalid == _this.weekdaysInvalid));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrainingFormState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.original, _this.original) || other.original == _this.original)&&(identical(other.hour, _this.hour) || other.hour == _this.hour)&&(identical(other.minute, _this.minute) || other.minute == _this.minute)&&const DeepCollectionEquality().equals(other.weekdays, _this.weekdays)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.wordClass, _this.wordClass) || other.wordClass == _this.wordClass)&&(identical(other.wordCount, _this.wordCount) || other.wordCount == _this.wordCount)&&(identical(other.totalWords, _this.totalWords) || other.totalWords == _this.totalWords)&&(identical(other.weekdaysInvalid, _this.weekdaysInvalid) || other.weekdaysInvalid == _this.weekdaysInvalid));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TrainingFormState;
-  return Object.hash(runtimeType,_this.status,_this.original,_this.hour,_this.minute,const DeepCollectionEquality().hash(_this.weekdays),_this.wordClass,_this.wordCount,_this.totalWords,_this.weekdaysInvalid);
+  return Object.hash(runtimeType,_this.status,_this.original,_this.hour,_this.minute,const DeepCollectionEquality().hash(_this.weekdays),_this.language,_this.wordClass,_this.wordCount,_this.totalWords,_this.weekdaysInvalid);
 }
 
 @override
 String toString() {
   final _this = this as TrainingFormState;
-  return 'TrainingFormState(status: ${_this.status}, original: ${_this.original}, hour: ${_this.hour}, minute: ${_this.minute}, weekdays: ${_this.weekdays}, wordClass: ${_this.wordClass}, wordCount: ${_this.wordCount}, totalWords: ${_this.totalWords}, weekdaysInvalid: ${_this.weekdaysInvalid})';
+  return 'TrainingFormState(status: ${_this.status}, original: ${_this.original}, hour: ${_this.hour}, minute: ${_this.minute}, weekdays: ${_this.weekdays}, language: ${_this.language}, wordClass: ${_this.wordClass}, wordCount: ${_this.wordCount}, totalWords: ${_this.totalWords}, weekdaysInvalid: ${_this.weekdaysInvalid})';
 }
 
 
@@ -687,7 +761,7 @@ abstract mixin class $TrainingFormStateCopyWith<$Res>  {
   factory $TrainingFormStateCopyWith(TrainingFormState value, $Res Function(TrainingFormState) _then) = _$TrainingFormStateCopyWithImpl;
 @useResult
 $Res call({
- TrainingFormStatus status, Training? original, int hour, int minute, List<int> weekdays, WordClass? wordClass, int wordCount, int totalWords, bool weekdaysInvalid
+ TrainingFormStatus status, Training? original, int hour, int minute, List<int> weekdays, Language language, WordClass? wordClass, int wordCount, int totalWords, bool weekdaysInvalid
 });
 
 
@@ -704,14 +778,15 @@ class _$TrainingFormStateCopyWithImpl<$Res>
 
 /// Create a copy of TrainingFormState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? original = freezed,Object? hour = null,Object? minute = null,Object? weekdays = null,Object? wordClass = freezed,Object? wordCount = null,Object? totalWords = null,Object? weekdaysInvalid = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? original = freezed,Object? hour = null,Object? minute = null,Object? weekdays = null,Object? language = null,Object? wordClass = freezed,Object? wordCount = null,Object? totalWords = null,Object? weekdaysInvalid = null,}) {
   return _then(TrainingFormState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TrainingFormStatus,original: freezed == original ? _self.original : original // ignore: cast_nullable_to_non_nullable
 as Training?,hour: null == hour ? _self.hour : hour // ignore: cast_nullable_to_non_nullable
 as int,minute: null == minute ? _self.minute : minute // ignore: cast_nullable_to_non_nullable
 as int,weekdays: null == weekdays ? _self.weekdays : weekdays // ignore: cast_nullable_to_non_nullable
-as List<int>,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
+as List<int>,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
 as WordClass?,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
 as int,totalWords: null == totalWords ? _self.totalWords : totalWords // ignore: cast_nullable_to_non_nullable
 as int,weekdaysInvalid: null == weekdaysInvalid ? _self.weekdaysInvalid : weekdaysInvalid // ignore: cast_nullable_to_non_nullable
@@ -812,10 +887,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TrainingFormStatus status,  Training? original,  int hour,  int minute,  List<int> weekdays,  WordClass? wordClass,  int wordCount,  int totalWords,  bool weekdaysInvalid)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TrainingFormStatus status,  Training? original,  int hour,  int minute,  List<int> weekdays,  Language language,  WordClass? wordClass,  int wordCount,  int totalWords,  bool weekdaysInvalid)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TrainingFormState() when $default != null:
-return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekdays,_that.wordClass,_that.wordCount,_that.totalWords,_that.weekdaysInvalid);case _:
+return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekdays,_that.language,_that.wordClass,_that.wordCount,_that.totalWords,_that.weekdaysInvalid);case _:
   return orElse();
 
 }
@@ -833,10 +908,10 @@ return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekda
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TrainingFormStatus status,  Training? original,  int hour,  int minute,  List<int> weekdays,  WordClass? wordClass,  int wordCount,  int totalWords,  bool weekdaysInvalid)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TrainingFormStatus status,  Training? original,  int hour,  int minute,  List<int> weekdays,  Language language,  WordClass? wordClass,  int wordCount,  int totalWords,  bool weekdaysInvalid)  $default,) {final _that = this;
 switch (_that) {
 case _TrainingFormState():
-return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekdays,_that.wordClass,_that.wordCount,_that.totalWords,_that.weekdaysInvalid);case _:
+return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekdays,_that.language,_that.wordClass,_that.wordCount,_that.totalWords,_that.weekdaysInvalid);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -853,10 +928,10 @@ return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekda
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TrainingFormStatus status,  Training? original,  int hour,  int minute,  List<int> weekdays,  WordClass? wordClass,  int wordCount,  int totalWords,  bool weekdaysInvalid)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TrainingFormStatus status,  Training? original,  int hour,  int minute,  List<int> weekdays,  Language language,  WordClass? wordClass,  int wordCount,  int totalWords,  bool weekdaysInvalid)?  $default,) {final _that = this;
 switch (_that) {
 case _TrainingFormState() when $default != null:
-return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekdays,_that.wordClass,_that.wordCount,_that.totalWords,_that.weekdaysInvalid);case _:
+return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekdays,_that.language,_that.wordClass,_that.wordCount,_that.totalWords,_that.weekdaysInvalid);case _:
   return null;
 
 }
@@ -868,7 +943,7 @@ return $default(_that.status,_that.original,_that.hour,_that.minute,_that.weekda
 
 
 class _TrainingFormState implements TrainingFormState {
-  const _TrainingFormState({this.status = TrainingFormStatus.loading, this.original, this.hour = 8, this.minute = 0,  List<int> weekdays = const <int>[1, 3, 5], this.wordClass, this.wordCount = 10, this.totalWords = 0, this.weekdaysInvalid = false}): _weekdays = weekdays;
+  const _TrainingFormState({this.status = TrainingFormStatus.loading, this.original, this.hour = 8, this.minute = 0,  List<int> weekdays = const <int>[1, 3, 5], this.language = Language.english, this.wordClass, this.wordCount = 10, this.totalWords = 0, this.weekdaysInvalid = false}): _weekdays = weekdays;
   
 
 @override@JsonKey() final  TrainingFormStatus status;
@@ -882,6 +957,7 @@ class _TrainingFormState implements TrainingFormState {
   return EqualUnmodifiableListView(_weekdays);
 }
 
+@override@JsonKey() final  Language language;
 @override final  WordClass? wordClass;
 @override@JsonKey() final  int wordCount;
 @override@JsonKey() final  int totalWords;
@@ -897,18 +973,18 @@ _$TrainingFormStateCopyWith<_TrainingFormState> get copyWith => __$TrainingFormS
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrainingFormState&&(identical(other.status, status) || other.status == status)&&(identical(other.original, original) || other.original == original)&&(identical(other.hour, hour) || other.hour == hour)&&(identical(other.minute, minute) || other.minute == minute)&&const DeepCollectionEquality().equals(other.weekdays, _weekdays)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount)&&(identical(other.totalWords, totalWords) || other.totalWords == totalWords)&&(identical(other.weekdaysInvalid, weekdaysInvalid) || other.weekdaysInvalid == weekdaysInvalid));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrainingFormState&&(identical(other.status, status) || other.status == status)&&(identical(other.original, original) || other.original == original)&&(identical(other.hour, hour) || other.hour == hour)&&(identical(other.minute, minute) || other.minute == minute)&&const DeepCollectionEquality().equals(other.weekdays, _weekdays)&&(identical(other.language, language) || other.language == language)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount)&&(identical(other.totalWords, totalWords) || other.totalWords == totalWords)&&(identical(other.weekdaysInvalid, weekdaysInvalid) || other.weekdaysInvalid == weekdaysInvalid));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,original,hour,minute,const DeepCollectionEquality().hash(_weekdays),wordClass,wordCount,totalWords,weekdaysInvalid);
+    return Object.hash(runtimeType,status,original,hour,minute,const DeepCollectionEquality().hash(_weekdays),language,wordClass,wordCount,totalWords,weekdaysInvalid);
 }
 
 @override
 String toString() {
-    return 'TrainingFormState(status: $status, original: $original, hour: $hour, minute: $minute, weekdays: $weekdays, wordClass: $wordClass, wordCount: $wordCount, totalWords: $totalWords, weekdaysInvalid: $weekdaysInvalid)';
+    return 'TrainingFormState(status: $status, original: $original, hour: $hour, minute: $minute, weekdays: $weekdays, language: $language, wordClass: $wordClass, wordCount: $wordCount, totalWords: $totalWords, weekdaysInvalid: $weekdaysInvalid)';
 }
 
 
@@ -919,7 +995,7 @@ abstract mixin class _$TrainingFormStateCopyWith<$Res> implements $TrainingFormS
   factory _$TrainingFormStateCopyWith(_TrainingFormState value, $Res Function(_TrainingFormState) _then) = __$TrainingFormStateCopyWithImpl;
 @override @useResult
 $Res call({
- TrainingFormStatus status, Training? original, int hour, int minute, List<int> weekdays, WordClass? wordClass, int wordCount, int totalWords, bool weekdaysInvalid
+ TrainingFormStatus status, Training? original, int hour, int minute, List<int> weekdays, Language language, WordClass? wordClass, int wordCount, int totalWords, bool weekdaysInvalid
 });
 
 
@@ -936,14 +1012,15 @@ class __$TrainingFormStateCopyWithImpl<$Res>
 
 /// Create a copy of TrainingFormState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? original = freezed,Object? hour = null,Object? minute = null,Object? weekdays = null,Object? wordClass = freezed,Object? wordCount = null,Object? totalWords = null,Object? weekdaysInvalid = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? original = freezed,Object? hour = null,Object? minute = null,Object? weekdays = null,Object? language = null,Object? wordClass = freezed,Object? wordCount = null,Object? totalWords = null,Object? weekdaysInvalid = null,}) {
   return _then(_TrainingFormState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TrainingFormStatus,original: freezed == original ? _self.original : original // ignore: cast_nullable_to_non_nullable
 as Training?,hour: null == hour ? _self.hour : hour // ignore: cast_nullable_to_non_nullable
 as int,minute: null == minute ? _self.minute : minute // ignore: cast_nullable_to_non_nullable
 as int,weekdays: null == weekdays ? _self._weekdays : weekdays // ignore: cast_nullable_to_non_nullable
-as List<int>,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
+as List<int>,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
 as WordClass?,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
 as int,totalWords: null == totalWords ? _self.totalWords : totalWords // ignore: cast_nullable_to_non_nullable
 as int,weekdaysInvalid: null == weekdaysInvalid ? _self.weekdaysInvalid : weekdaysInvalid // ignore: cast_nullable_to_non_nullable

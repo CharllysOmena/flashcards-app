@@ -1,4 +1,6 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/repositories/language_repository.dart';
 import 'package:flashcards/domain/repositories/word_repository.dart';
 import 'package:flashcards/domain/services/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,7 +11,8 @@ part 'word_form_event.dart';
 part 'word_form_state.dart';
 
 class WordFormBloc extends Bloc<WordFormEvent, WordFormState> {
-  WordFormBloc(this._repository, this._clock) : super(const WordFormState()) {
+  WordFormBloc(this._repository, this._languageRepository, this._clock)
+    : super(const WordFormState()) {
     on<WordFormEvent>(
       (event, emit) => event.when(
         started: (id) => _onStarted(id, emit),
@@ -17,6 +20,7 @@ class WordFormBloc extends Bloc<WordFormEvent, WordFormState> {
         translationChanged: (translation) =>
             _onTranslationChanged(translation, emit),
         wordClassChanged: (wordClass) => _onWordClassChanged(wordClass, emit),
+        languageChanged: (language) => _onLanguageChanged(language, emit),
         submitted: () => _onSubmitted(emit),
         deleted: () => _onDeleted(emit),
       ),
@@ -24,6 +28,7 @@ class WordFormBloc extends Bloc<WordFormEvent, WordFormState> {
   }
 
   final WordRepository _repository;
+  final LanguageRepository _languageRepository;
   final Clock _clock;
 
   Future<void> _onStarted(String? id, Emitter<WordFormState> emit) async {
@@ -35,6 +40,7 @@ class WordFormBloc extends Bloc<WordFormEvent, WordFormState> {
         term: original?.term ?? '',
         translation: original?.translation ?? '',
         wordClass: original?.wordClass,
+        language: original?.language ?? await _languageRepository.getActive(),
       ),
     );
   }
@@ -55,6 +61,13 @@ class WordFormBloc extends Bloc<WordFormEvent, WordFormState> {
     Emitter<WordFormState> emit,
   ) async {
     emit(state.copyWith(wordClass: wordClass));
+  }
+
+  Future<void> _onLanguageChanged(
+    Language language,
+    Emitter<WordFormState> emit,
+  ) async {
+    emit(state.copyWith(language: language));
   }
 
   Future<void> _onSubmitted(Emitter<WordFormState> emit) async {
@@ -81,11 +94,13 @@ class WordFormBloc extends Bloc<WordFormEvent, WordFormState> {
               term: term,
               translation: translation,
               createdAt: now,
+              language: state.language,
               wordClass: state.wordClass,
             )
           : original.copyWith(
               term: term,
               translation: translation,
+              language: state.language,
               wordClass: state.wordClass,
             ),
     );

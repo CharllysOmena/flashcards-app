@@ -1,4 +1,6 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/presenter/language/widgets/active_language_switcher.dart';
 import 'package:flashcards/presenter/shared/colors.dart';
 import 'package:flashcards/presenter/shared/formatters.dart';
 import 'package:flashcards/presenter/shared/navigation.dart';
@@ -23,11 +25,14 @@ class WordListPage extends StatelessWidget {
     return BlocBuilder<WordListBloc, WordListState>(
       builder: (context, state) {
         final hasWords = state.maybeWhen(
-          ready: (allWords, _, _) => allWords.isNotEmpty,
+          ready: (_, _, allWords, _, _) => allWords.isNotEmpty,
           orElse: () => false,
         );
         return Scaffold(
-          appBar: AppBar(title: const Text('Palavras')),
+          appBar: AppBar(
+            title: const Text('Palavras'),
+            actions: const [ActiveLanguageSwitcher()],
+          ),
           floatingActionButton: hasWords
               ? FloatingActionButton.extended(
                   onPressed: () => context.go(AppRoutes.wordNew),
@@ -37,8 +42,9 @@ class WordListPage extends StatelessWidget {
               : null,
           body: state.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            ready: (allWords, visibleWords, query) => allWords.isEmpty
-                ? const _EmptyWords()
+            ready: (storedWords, language, allWords, visibleWords, query) =>
+                allWords.isEmpty
+                ? _EmptyWords(language: storedWords.isEmpty ? null : language)
                 : _WordList(
                     total: allWords.length,
                     words: visibleWords,
@@ -184,7 +190,9 @@ class _SearchField extends StatelessWidget {
 }
 
 class _EmptyWords extends StatelessWidget {
-  const _EmptyWords();
+  const _EmptyWords({required this.language});
+
+  final Language? language;
 
   @override
   Widget build(BuildContext context) {
@@ -239,7 +247,9 @@ class _EmptyWords extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             Text(
-              'Nenhuma palavra ainda',
+              language == null
+                  ? 'Nenhuma palavra ainda'
+                  : 'Nenhuma palavra em ${languageLabel(language!).toLowerCase()}',
               textAlign: TextAlign.center,
               style: AppText.serif(28, lineHeight: 34, tracking: -0.02),
             ),
@@ -251,7 +261,9 @@ class _EmptyWords extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             PrimaryButton(
-              label: 'Cadastrar primeira palavra',
+              label: language == null
+                  ? 'Cadastrar primeira palavra'
+                  : 'Cadastrar palavra',
               onPressed: () => context.go(AppRoutes.wordNew),
             ),
           ],

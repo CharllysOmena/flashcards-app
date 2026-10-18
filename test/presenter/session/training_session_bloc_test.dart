@@ -1,9 +1,11 @@
 import 'dart:math';
 
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flashcards/presenter/session/bloc/training_session_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/fake_language_repository.dart';
 import '../../fakes/fake_training_repository.dart';
 import '../../fakes/fake_training_history_repository.dart';
 import '../../fakes/fake_training_record_repository.dart';
@@ -16,6 +18,7 @@ void main() {
   late FakeTrainingRepository trainings;
   late FakeTrainingRecordRepository records;
   late FakeTrainingHistoryRepository history;
+  late FakeLanguageRepository languages;
   late TrainingSessionBloc bloc;
 
   final allWords = [for (var i = 0; i < 6; i++) buildWord('$i')];
@@ -25,6 +28,7 @@ void main() {
     trainings,
     records,
     history,
+    languages,
     Random(seed),
     fixedClock,
   );
@@ -60,6 +64,7 @@ void main() {
       buildTraining('verbs', wordCount: 5, wordClass: WordClass.verb),
     ]);
     records = FakeTrainingRecordRepository(fixedClock);
+    languages = FakeLanguageRepository();
     history = FakeTrainingHistoryRepository(fixedClock, [
       buildDay(2026, 10, 7),
       buildDay(2026, 10, 6),
@@ -71,6 +76,40 @@ void main() {
 
   test('starts loading', () {
     expect(bloc.state, const TrainingSessionState.loading());
+  });
+
+  test('a manual session uses only the active language', () async {
+    await words.save(buildWord('es1', language: Language.spanish));
+    await words.save(buildWord('es2', language: Language.spanish));
+    bloc.add(const TrainingSessionEvent.started());
+    await pumpEventQueue();
+    expect(queue(), hasLength(6));
+    expect(queue().every((w) => w.language == Language.english), isTrue);
+
+    languages.active = Language.spanish;
+    bloc.add(const TrainingSessionEvent.restarted());
+    await pumpEventQueue();
+    expect(queue().map((w) => w.id).toSet(), {'es1', 'es2'});
+  });
+
+  test('a training uses its own language, not the active one', () async {
+    await words.save(buildWord('es1', language: Language.spanish));
+    await trainings.save(
+      buildTraining('es', wordCount: 5, language: Language.spanish),
+    );
+    bloc.add(const TrainingSessionEvent.started(trainingId: 'es'));
+    await pumpEventQueue();
+    expect(queue().map((w) => w.id), ['es1']);
+  });
+
+  test('a language without words is empty and names the language', () async {
+    languages.active = Language.japanese;
+    bloc.add(const TrainingSessionEvent.started());
+    await pumpEventQueue();
+    expect(
+      bloc.state,
+      const TrainingSessionState.empty(language: Language.japanese),
+    );
   });
 
   test('without words the session is empty', () async {
@@ -131,7 +170,10 @@ void main() {
     await pumpEventQueue();
     expect(
       bloc.state,
-      const TrainingSessionState.empty(wordClass: WordClass.verb),
+      const TrainingSessionState.empty(
+        language: Language.english,
+        wordClass: WordClass.verb,
+      ),
     );
   });
 
@@ -168,9 +210,9 @@ void main() {
   });
 
   test('flipped toggles the card', () async {
-    bloc
-      ..add(const TrainingSessionEvent.started())
-      ..add(const TrainingSessionEvent.flipped());
+    bloc.add(const TrainingSessionEvent.started());
+    await pumpEventQueue();
+    bloc.add(const TrainingSessionEvent.flipped());
     await pumpEventQueue();
     expect(
       bloc.state.maybeWhen(

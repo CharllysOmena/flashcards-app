@@ -56,14 +56,15 @@ extension WordFormEventPatterns on WordFormEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _WordFormStarted value)?  started,TResult Function( _TermChanged value)?  termChanged,TResult Function( _TranslationChanged value)?  translationChanged,TResult Function( _WordClassChanged value)?  wordClassChanged,TResult Function( _WordFormSubmitted value)?  submitted,TResult Function( _WordFormDeleted value)?  deleted,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _WordFormStarted value)?  started,TResult Function( _TermChanged value)?  termChanged,TResult Function( _TranslationChanged value)?  translationChanged,TResult Function( _WordClassChanged value)?  wordClassChanged,TResult Function( _LanguageChanged value)?  languageChanged,TResult Function( _WordFormSubmitted value)?  submitted,TResult Function( _WordFormDeleted value)?  deleted,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _WordFormStarted() when started != null:
 return started(_that);case _TermChanged() when termChanged != null:
 return termChanged(_that);case _TranslationChanged() when translationChanged != null:
 return translationChanged(_that);case _WordClassChanged() when wordClassChanged != null:
-return wordClassChanged(_that);case _WordFormSubmitted() when submitted != null:
+return wordClassChanged(_that);case _LanguageChanged() when languageChanged != null:
+return languageChanged(_that);case _WordFormSubmitted() when submitted != null:
 return submitted(_that);case _WordFormDeleted() when deleted != null:
 return deleted(_that);case _:
   return orElse();
@@ -83,14 +84,15 @@ return deleted(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _WordFormStarted value)  started,required TResult Function( _TermChanged value)  termChanged,required TResult Function( _TranslationChanged value)  translationChanged,required TResult Function( _WordClassChanged value)  wordClassChanged,required TResult Function( _WordFormSubmitted value)  submitted,required TResult Function( _WordFormDeleted value)  deleted,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _WordFormStarted value)  started,required TResult Function( _TermChanged value)  termChanged,required TResult Function( _TranslationChanged value)  translationChanged,required TResult Function( _WordClassChanged value)  wordClassChanged,required TResult Function( _LanguageChanged value)  languageChanged,required TResult Function( _WordFormSubmitted value)  submitted,required TResult Function( _WordFormDeleted value)  deleted,}){
 final _that = this;
 switch (_that) {
 case _WordFormStarted():
 return started(_that);case _TermChanged():
 return termChanged(_that);case _TranslationChanged():
 return translationChanged(_that);case _WordClassChanged():
-return wordClassChanged(_that);case _WordFormSubmitted():
+return wordClassChanged(_that);case _LanguageChanged():
+return languageChanged(_that);case _WordFormSubmitted():
 return submitted(_that);case _WordFormDeleted():
 return deleted(_that);}
 }
@@ -106,14 +108,15 @@ return deleted(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _WordFormStarted value)?  started,TResult? Function( _TermChanged value)?  termChanged,TResult? Function( _TranslationChanged value)?  translationChanged,TResult? Function( _WordClassChanged value)?  wordClassChanged,TResult? Function( _WordFormSubmitted value)?  submitted,TResult? Function( _WordFormDeleted value)?  deleted,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _WordFormStarted value)?  started,TResult? Function( _TermChanged value)?  termChanged,TResult? Function( _TranslationChanged value)?  translationChanged,TResult? Function( _WordClassChanged value)?  wordClassChanged,TResult? Function( _LanguageChanged value)?  languageChanged,TResult? Function( _WordFormSubmitted value)?  submitted,TResult? Function( _WordFormDeleted value)?  deleted,}){
 final _that = this;
 switch (_that) {
 case _WordFormStarted() when started != null:
 return started(_that);case _TermChanged() when termChanged != null:
 return termChanged(_that);case _TranslationChanged() when translationChanged != null:
 return translationChanged(_that);case _WordClassChanged() when wordClassChanged != null:
-return wordClassChanged(_that);case _WordFormSubmitted() when submitted != null:
+return wordClassChanged(_that);case _LanguageChanged() when languageChanged != null:
+return languageChanged(_that);case _WordFormSubmitted() when submitted != null:
 return submitted(_that);case _WordFormDeleted() when deleted != null:
 return deleted(_that);case _:
   return null;
@@ -132,13 +135,14 @@ return deleted(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? id)?  started,TResult Function( String term)?  termChanged,TResult Function( String translation)?  translationChanged,TResult Function( WordClass? wordClass)?  wordClassChanged,TResult Function()?  submitted,TResult Function()?  deleted,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? id)?  started,TResult Function( String term)?  termChanged,TResult Function( String translation)?  translationChanged,TResult Function( WordClass? wordClass)?  wordClassChanged,TResult Function( Language language)?  languageChanged,TResult Function()?  submitted,TResult Function()?  deleted,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WordFormStarted() when started != null:
 return started(_that.id);case _TermChanged() when termChanged != null:
 return termChanged(_that.term);case _TranslationChanged() when translationChanged != null:
 return translationChanged(_that.translation);case _WordClassChanged() when wordClassChanged != null:
-return wordClassChanged(_that.wordClass);case _WordFormSubmitted() when submitted != null:
+return wordClassChanged(_that.wordClass);case _LanguageChanged() when languageChanged != null:
+return languageChanged(_that.language);case _WordFormSubmitted() when submitted != null:
 return submitted();case _WordFormDeleted() when deleted != null:
 return deleted();case _:
   return orElse();
@@ -158,13 +162,14 @@ return deleted();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? id)  started,required TResult Function( String term)  termChanged,required TResult Function( String translation)  translationChanged,required TResult Function( WordClass? wordClass)  wordClassChanged,required TResult Function()  submitted,required TResult Function()  deleted,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? id)  started,required TResult Function( String term)  termChanged,required TResult Function( String translation)  translationChanged,required TResult Function( WordClass? wordClass)  wordClassChanged,required TResult Function( Language language)  languageChanged,required TResult Function()  submitted,required TResult Function()  deleted,}) {final _that = this;
 switch (_that) {
 case _WordFormStarted():
 return started(_that.id);case _TermChanged():
 return termChanged(_that.term);case _TranslationChanged():
 return translationChanged(_that.translation);case _WordClassChanged():
-return wordClassChanged(_that.wordClass);case _WordFormSubmitted():
+return wordClassChanged(_that.wordClass);case _LanguageChanged():
+return languageChanged(_that.language);case _WordFormSubmitted():
 return submitted();case _WordFormDeleted():
 return deleted();}
 }
@@ -180,13 +185,14 @@ return deleted();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? id)?  started,TResult? Function( String term)?  termChanged,TResult? Function( String translation)?  translationChanged,TResult? Function( WordClass? wordClass)?  wordClassChanged,TResult? Function()?  submitted,TResult? Function()?  deleted,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? id)?  started,TResult? Function( String term)?  termChanged,TResult? Function( String translation)?  translationChanged,TResult? Function( WordClass? wordClass)?  wordClassChanged,TResult? Function( Language language)?  languageChanged,TResult? Function()?  submitted,TResult? Function()?  deleted,}) {final _that = this;
 switch (_that) {
 case _WordFormStarted() when started != null:
 return started(_that.id);case _TermChanged() when termChanged != null:
 return termChanged(_that.term);case _TranslationChanged() when translationChanged != null:
 return translationChanged(_that.translation);case _WordClassChanged() when wordClassChanged != null:
-return wordClassChanged(_that.wordClass);case _WordFormSubmitted() when submitted != null:
+return wordClassChanged(_that.wordClass);case _LanguageChanged() when languageChanged != null:
+return languageChanged(_that.language);case _WordFormSubmitted() when submitted != null:
 return submitted();case _WordFormDeleted() when deleted != null:
 return deleted();case _:
   return null;
@@ -471,6 +477,74 @@ as WordClass?,
 /// @nodoc
 
 
+class _LanguageChanged implements WordFormEvent {
+  const _LanguageChanged(this.language);
+  
+
+ final  Language language;
+
+/// Create a copy of WordFormEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LanguageChangedCopyWith<_LanguageChanged> get copyWith => __$LanguageChangedCopyWithImpl<_LanguageChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LanguageChanged&&(identical(other.language, language) || other.language == language));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,language);
+}
+
+@override
+String toString() {
+    return 'WordFormEvent.languageChanged(language: $language)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LanguageChangedCopyWith<$Res> implements $WordFormEventCopyWith<$Res> {
+  factory _$LanguageChangedCopyWith(_LanguageChanged value, $Res Function(_LanguageChanged) _then) = __$LanguageChangedCopyWithImpl;
+@useResult
+$Res call({
+ Language language
+});
+
+
+
+
+}
+/// @nodoc
+class __$LanguageChangedCopyWithImpl<$Res>
+    implements _$LanguageChangedCopyWith<$Res> {
+  __$LanguageChangedCopyWithImpl(this._self, this._then);
+
+  final _LanguageChanged _self;
+  final $Res Function(_LanguageChanged) _then;
+
+/// Create a copy of WordFormEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? language = null,}) {
+  return _then(_LanguageChanged(
+null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class _WordFormSubmitted implements WordFormEvent {
   const _WordFormSubmitted();
   
@@ -535,7 +609,7 @@ String toString() {
 /// @nodoc
 mixin _$WordFormState {
 
- WordFormStatus get status; Word? get original; String get term; String get translation; WordClass? get wordClass; bool get termInvalid; bool get translationInvalid;
+ WordFormStatus get status; Word? get original; String get term; String get translation; WordClass? get wordClass; Language get language; bool get termInvalid; bool get translationInvalid;
 /// Create a copy of WordFormState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -547,20 +621,20 @@ $WordFormStateCopyWith<WordFormState> get copyWith => _$WordFormStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as WordFormState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WordFormState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.original, _this.original) || other.original == _this.original)&&(identical(other.term, _this.term) || other.term == _this.term)&&(identical(other.translation, _this.translation) || other.translation == _this.translation)&&(identical(other.wordClass, _this.wordClass) || other.wordClass == _this.wordClass)&&(identical(other.termInvalid, _this.termInvalid) || other.termInvalid == _this.termInvalid)&&(identical(other.translationInvalid, _this.translationInvalid) || other.translationInvalid == _this.translationInvalid));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WordFormState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.original, _this.original) || other.original == _this.original)&&(identical(other.term, _this.term) || other.term == _this.term)&&(identical(other.translation, _this.translation) || other.translation == _this.translation)&&(identical(other.wordClass, _this.wordClass) || other.wordClass == _this.wordClass)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.termInvalid, _this.termInvalid) || other.termInvalid == _this.termInvalid)&&(identical(other.translationInvalid, _this.translationInvalid) || other.translationInvalid == _this.translationInvalid));
 }
 
 
 @override
 int get hashCode {
   final _this = this as WordFormState;
-  return Object.hash(runtimeType,_this.status,_this.original,_this.term,_this.translation,_this.wordClass,_this.termInvalid,_this.translationInvalid);
+  return Object.hash(runtimeType,_this.status,_this.original,_this.term,_this.translation,_this.wordClass,_this.language,_this.termInvalid,_this.translationInvalid);
 }
 
 @override
 String toString() {
   final _this = this as WordFormState;
-  return 'WordFormState(status: ${_this.status}, original: ${_this.original}, term: ${_this.term}, translation: ${_this.translation}, wordClass: ${_this.wordClass}, termInvalid: ${_this.termInvalid}, translationInvalid: ${_this.translationInvalid})';
+  return 'WordFormState(status: ${_this.status}, original: ${_this.original}, term: ${_this.term}, translation: ${_this.translation}, wordClass: ${_this.wordClass}, language: ${_this.language}, termInvalid: ${_this.termInvalid}, translationInvalid: ${_this.translationInvalid})';
 }
 
 
@@ -571,7 +645,7 @@ abstract mixin class $WordFormStateCopyWith<$Res>  {
   factory $WordFormStateCopyWith(WordFormState value, $Res Function(WordFormState) _then) = _$WordFormStateCopyWithImpl;
 @useResult
 $Res call({
- WordFormStatus status, Word? original, String term, String translation, WordClass? wordClass, bool termInvalid, bool translationInvalid
+ WordFormStatus status, Word? original, String term, String translation, WordClass? wordClass, Language language, bool termInvalid, bool translationInvalid
 });
 
 
@@ -588,14 +662,15 @@ class _$WordFormStateCopyWithImpl<$Res>
 
 /// Create a copy of WordFormState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? original = freezed,Object? term = null,Object? translation = null,Object? wordClass = freezed,Object? termInvalid = null,Object? translationInvalid = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? original = freezed,Object? term = null,Object? translation = null,Object? wordClass = freezed,Object? language = null,Object? termInvalid = null,Object? translationInvalid = null,}) {
   return _then(WordFormState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as WordFormStatus,original: freezed == original ? _self.original : original // ignore: cast_nullable_to_non_nullable
 as Word?,term: null == term ? _self.term : term // ignore: cast_nullable_to_non_nullable
 as String,translation: null == translation ? _self.translation : translation // ignore: cast_nullable_to_non_nullable
 as String,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
-as WordClass?,termInvalid: null == termInvalid ? _self.termInvalid : termInvalid // ignore: cast_nullable_to_non_nullable
+as WordClass?,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,termInvalid: null == termInvalid ? _self.termInvalid : termInvalid // ignore: cast_nullable_to_non_nullable
 as bool,translationInvalid: null == translationInvalid ? _self.translationInvalid : translationInvalid // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -694,10 +769,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( WordFormStatus status,  Word? original,  String term,  String translation,  WordClass? wordClass,  bool termInvalid,  bool translationInvalid)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( WordFormStatus status,  Word? original,  String term,  String translation,  WordClass? wordClass,  Language language,  bool termInvalid,  bool translationInvalid)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WordFormState() when $default != null:
-return $default(_that.status,_that.original,_that.term,_that.translation,_that.wordClass,_that.termInvalid,_that.translationInvalid);case _:
+return $default(_that.status,_that.original,_that.term,_that.translation,_that.wordClass,_that.language,_that.termInvalid,_that.translationInvalid);case _:
   return orElse();
 
 }
@@ -715,10 +790,10 @@ return $default(_that.status,_that.original,_that.term,_that.translation,_that.w
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( WordFormStatus status,  Word? original,  String term,  String translation,  WordClass? wordClass,  bool termInvalid,  bool translationInvalid)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( WordFormStatus status,  Word? original,  String term,  String translation,  WordClass? wordClass,  Language language,  bool termInvalid,  bool translationInvalid)  $default,) {final _that = this;
 switch (_that) {
 case _WordFormState():
-return $default(_that.status,_that.original,_that.term,_that.translation,_that.wordClass,_that.termInvalid,_that.translationInvalid);case _:
+return $default(_that.status,_that.original,_that.term,_that.translation,_that.wordClass,_that.language,_that.termInvalid,_that.translationInvalid);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -735,10 +810,10 @@ return $default(_that.status,_that.original,_that.term,_that.translation,_that.w
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( WordFormStatus status,  Word? original,  String term,  String translation,  WordClass? wordClass,  bool termInvalid,  bool translationInvalid)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( WordFormStatus status,  Word? original,  String term,  String translation,  WordClass? wordClass,  Language language,  bool termInvalid,  bool translationInvalid)?  $default,) {final _that = this;
 switch (_that) {
 case _WordFormState() when $default != null:
-return $default(_that.status,_that.original,_that.term,_that.translation,_that.wordClass,_that.termInvalid,_that.translationInvalid);case _:
+return $default(_that.status,_that.original,_that.term,_that.translation,_that.wordClass,_that.language,_that.termInvalid,_that.translationInvalid);case _:
   return null;
 
 }
@@ -750,7 +825,7 @@ return $default(_that.status,_that.original,_that.term,_that.translation,_that.w
 
 
 class _WordFormState implements WordFormState {
-  const _WordFormState({this.status = WordFormStatus.loading, this.original, this.term = '', this.translation = '', this.wordClass, this.termInvalid = false, this.translationInvalid = false});
+  const _WordFormState({this.status = WordFormStatus.loading, this.original, this.term = '', this.translation = '', this.wordClass, this.language = Language.english, this.termInvalid = false, this.translationInvalid = false});
   
 
 @override@JsonKey() final  WordFormStatus status;
@@ -758,6 +833,7 @@ class _WordFormState implements WordFormState {
 @override@JsonKey() final  String term;
 @override@JsonKey() final  String translation;
 @override final  WordClass? wordClass;
+@override@JsonKey() final  Language language;
 @override@JsonKey() final  bool termInvalid;
 @override@JsonKey() final  bool translationInvalid;
 
@@ -771,18 +847,18 @@ _$WordFormStateCopyWith<_WordFormState> get copyWith => __$WordFormStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WordFormState&&(identical(other.status, status) || other.status == status)&&(identical(other.original, original) || other.original == original)&&(identical(other.term, term) || other.term == term)&&(identical(other.translation, translation) || other.translation == translation)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass)&&(identical(other.termInvalid, termInvalid) || other.termInvalid == termInvalid)&&(identical(other.translationInvalid, translationInvalid) || other.translationInvalid == translationInvalid));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WordFormState&&(identical(other.status, status) || other.status == status)&&(identical(other.original, original) || other.original == original)&&(identical(other.term, term) || other.term == term)&&(identical(other.translation, translation) || other.translation == translation)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass)&&(identical(other.language, language) || other.language == language)&&(identical(other.termInvalid, termInvalid) || other.termInvalid == termInvalid)&&(identical(other.translationInvalid, translationInvalid) || other.translationInvalid == translationInvalid));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,original,term,translation,wordClass,termInvalid,translationInvalid);
+    return Object.hash(runtimeType,status,original,term,translation,wordClass,language,termInvalid,translationInvalid);
 }
 
 @override
 String toString() {
-    return 'WordFormState(status: $status, original: $original, term: $term, translation: $translation, wordClass: $wordClass, termInvalid: $termInvalid, translationInvalid: $translationInvalid)';
+    return 'WordFormState(status: $status, original: $original, term: $term, translation: $translation, wordClass: $wordClass, language: $language, termInvalid: $termInvalid, translationInvalid: $translationInvalid)';
 }
 
 
@@ -793,7 +869,7 @@ abstract mixin class _$WordFormStateCopyWith<$Res> implements $WordFormStateCopy
   factory _$WordFormStateCopyWith(_WordFormState value, $Res Function(_WordFormState) _then) = __$WordFormStateCopyWithImpl;
 @override @useResult
 $Res call({
- WordFormStatus status, Word? original, String term, String translation, WordClass? wordClass, bool termInvalid, bool translationInvalid
+ WordFormStatus status, Word? original, String term, String translation, WordClass? wordClass, Language language, bool termInvalid, bool translationInvalid
 });
 
 
@@ -810,14 +886,15 @@ class __$WordFormStateCopyWithImpl<$Res>
 
 /// Create a copy of WordFormState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? original = freezed,Object? term = null,Object? translation = null,Object? wordClass = freezed,Object? termInvalid = null,Object? translationInvalid = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? original = freezed,Object? term = null,Object? translation = null,Object? wordClass = freezed,Object? language = null,Object? termInvalid = null,Object? translationInvalid = null,}) {
   return _then(_WordFormState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as WordFormStatus,original: freezed == original ? _self.original : original // ignore: cast_nullable_to_non_nullable
 as Word?,term: null == term ? _self.term : term // ignore: cast_nullable_to_non_nullable
 as String,translation: null == translation ? _self.translation : translation // ignore: cast_nullable_to_non_nullable
 as String,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
-as WordClass?,termInvalid: null == termInvalid ? _self.termInvalid : termInvalid // ignore: cast_nullable_to_non_nullable
+as WordClass?,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,termInvalid: null == termInvalid ? _self.termInvalid : termInvalid // ignore: cast_nullable_to_non_nullable
 as bool,translationInvalid: null == translationInvalid ? _self.translationInvalid : translationInvalid // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

@@ -1,3 +1,4 @@
+import 'package:flashcards/presenter/language/widgets/active_language_switcher.dart';
 import 'package:flashcards/presenter/shared/colors.dart';
 import 'package:flashcards/presenter/shared/formatters.dart';
 import 'package:flashcards/presenter/shared/navigation.dart';
@@ -18,7 +19,10 @@ class TrainingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Treino')),
+      appBar: AppBar(
+        title: const Text('Treino'),
+        actions: const [ActiveLanguageSwitcher()],
+      ),
       body: BlocBuilder<TrainingBloc, TrainingState>(
         builder: (context, state) {
           if (state.isLoading) {

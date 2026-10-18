@@ -6,7 +6,8 @@ class FakeNotificationService implements NotificationService {
   bool permissionGranted = true;
   int permissionRequests = 0;
   String? launchPayload;
-  final List<({Training training, int wordCount})> scheduled = [];
+  final List<({Training training, int wordCount, String languageLabel})>
+  scheduled = [];
   final List<String> cancelled = [];
   final List<String> calls = [];
 
@@ -27,8 +28,13 @@ class FakeNotificationService implements NotificationService {
   Future<void> scheduleTraining(
     Training training, {
     required int wordCount,
+    required String languageLabel,
   }) async {
-    scheduled.add((training: training, wordCount: wordCount));
+    scheduled.add((
+      training: training,
+      wordCount: wordCount,
+      languageLabel: languageLabel,
+    ));
     calls.add('schedule:${training.id}');
   }
 

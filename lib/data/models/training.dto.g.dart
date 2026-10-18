@@ -15,6 +15,9 @@ _TrainingDto _$TrainingDtoFromJson(Map<String, dynamic> json) => _TrainingDto(
       .toList(),
   wordCount: (json['wordCount'] as num).toInt(),
   createdAt: DateTime.parse(json['createdAt'] as String),
+  language:
+      $enumDecodeNullable(_$LanguageEnumMap, json['language']) ??
+      Language.english,
   wordClass: $enumDecodeNullable(_$WordClassEnumMap, json['wordClass']),
 );
 
@@ -26,8 +29,22 @@ Map<String, dynamic> _$TrainingDtoToJson(_TrainingDto instance) =>
       'weekdays': instance.weekdays,
       'wordCount': instance.wordCount,
       'createdAt': instance.createdAt.toIso8601String(),
+      'language': _$LanguageEnumMap[instance.language]!,
       'wordClass': _$WordClassEnumMap[instance.wordClass],
     };
+
+const _$LanguageEnumMap = {
+  Language.english: 'english',
+  Language.spanish: 'spanish',
+  Language.french: 'french',
+  Language.german: 'german',
+  Language.italian: 'italian',
+  Language.portuguese: 'portuguese',
+  Language.japanese: 'japanese',
+  Language.korean: 'korean',
+  Language.mandarin: 'mandarin',
+  Language.russian: 'russian',
+};
 
 const _$WordClassEnumMap = {
   WordClass.noun: 'noun',

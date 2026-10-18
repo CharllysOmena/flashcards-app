@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'language.dart';
+
 part 'word.freezed.dart';
 
 enum WordResult { remembered, forgotten }
@@ -23,6 +25,7 @@ abstract class Word with _$Word {
     required String term,
     required String translation,
     required DateTime createdAt,
+    required Language language,
     WordClass? wordClass,
     WordResult? lastResult,
   }) = _Word;

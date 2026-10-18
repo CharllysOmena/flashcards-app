@@ -454,11 +454,11 @@ return ready(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<Word> allWords,  List<Word> visibleWords,  String query)?  ready,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<Word> storedWords,  Language language,  List<Word> allWords,  List<Word> visibleWords,  String query)?  ready,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WordListLoading() when loading != null:
 return loading();case _WordListReady() when ready != null:
-return ready(_that.allWords,_that.visibleWords,_that.query);case _:
+return ready(_that.storedWords,_that.language,_that.allWords,_that.visibleWords,_that.query);case _:
   return orElse();
 
 }
@@ -476,11 +476,11 @@ return ready(_that.allWords,_that.visibleWords,_that.query);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<Word> allWords,  List<Word> visibleWords,  String query)  ready,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<Word> storedWords,  Language language,  List<Word> allWords,  List<Word> visibleWords,  String query)  ready,}) {final _that = this;
 switch (_that) {
 case _WordListLoading():
 return loading();case _WordListReady():
-return ready(_that.allWords,_that.visibleWords,_that.query);}
+return ready(_that.storedWords,_that.language,_that.allWords,_that.visibleWords,_that.query);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -494,11 +494,11 @@ return ready(_that.allWords,_that.visibleWords,_that.query);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<Word> allWords,  List<Word> visibleWords,  String query)?  ready,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<Word> storedWords,  Language language,  List<Word> allWords,  List<Word> visibleWords,  String query)?  ready,}) {final _that = this;
 switch (_that) {
 case _WordListLoading() when loading != null:
 return loading();case _WordListReady() when ready != null:
-return ready(_that.allWords,_that.visibleWords,_that.query);case _:
+return ready(_that.storedWords,_that.language,_that.allWords,_that.visibleWords,_that.query);case _:
   return null;
 
 }
@@ -542,9 +542,17 @@ String toString() {
 
 
 class _WordListReady implements WordListState {
-  const _WordListReady({required  List<Word> allWords, required  List<Word> visibleWords, this.query = ''}): _allWords = allWords,_visibleWords = visibleWords;
+  const _WordListReady({required  List<Word> storedWords, required this.language, required  List<Word> allWords, required  List<Word> visibleWords, this.query = ''}): _storedWords = storedWords,_allWords = allWords,_visibleWords = visibleWords;
   
 
+ final  List<Word> _storedWords;
+ List<Word> get storedWords {
+  if (_storedWords is EqualUnmodifiableListView) return _storedWords;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_storedWords);
+}
+
+ final  Language language;
  final  List<Word> _allWords;
  List<Word> get allWords {
   if (_allWords is EqualUnmodifiableListView) return _allWords;
@@ -571,18 +579,18 @@ _$WordListReadyCopyWith<_WordListReady> get copyWith => __$WordListReadyCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WordListReady&&const DeepCollectionEquality().equals(other.allWords, _allWords)&&const DeepCollectionEquality().equals(other.visibleWords, _visibleWords)&&(identical(other.query, query) || other.query == query));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WordListReady&&const DeepCollectionEquality().equals(other.storedWords, _storedWords)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.allWords, _allWords)&&const DeepCollectionEquality().equals(other.visibleWords, _visibleWords)&&(identical(other.query, query) || other.query == query));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_allWords),const DeepCollectionEquality().hash(_visibleWords),query);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_storedWords),language,const DeepCollectionEquality().hash(_allWords),const DeepCollectionEquality().hash(_visibleWords),query);
 }
 
 @override
 String toString() {
-    return 'WordListState.ready(allWords: $allWords, visibleWords: $visibleWords, query: $query)';
+    return 'WordListState.ready(storedWords: $storedWords, language: $language, allWords: $allWords, visibleWords: $visibleWords, query: $query)';
 }
 
 
@@ -593,7 +601,7 @@ abstract mixin class _$WordListReadyCopyWith<$Res> implements $WordListStateCopy
   factory _$WordListReadyCopyWith(_WordListReady value, $Res Function(_WordListReady) _then) = __$WordListReadyCopyWithImpl;
 @useResult
 $Res call({
- List<Word> allWords, List<Word> visibleWords, String query
+ List<Word> storedWords, Language language, List<Word> allWords, List<Word> visibleWords, String query
 });
 
 
@@ -610,9 +618,11 @@ class __$WordListReadyCopyWithImpl<$Res>
 
 /// Create a copy of WordListState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? allWords = null,Object? visibleWords = null,Object? query = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? storedWords = null,Object? language = null,Object? allWords = null,Object? visibleWords = null,Object? query = null,}) {
   return _then(_WordListReady(
-allWords: null == allWords ? _self._allWords : allWords // ignore: cast_nullable_to_non_nullable
+storedWords: null == storedWords ? _self._storedWords : storedWords // ignore: cast_nullable_to_non_nullable
+as List<Word>,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,allWords: null == allWords ? _self._allWords : allWords // ignore: cast_nullable_to_non_nullable
 as List<Word>,visibleWords: null == visibleWords ? _self._visibleWords : visibleWords // ignore: cast_nullable_to_non_nullable
 as List<Word>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,

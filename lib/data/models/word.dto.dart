@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -13,6 +14,7 @@ abstract class WordDto with _$WordDto {
     required String term,
     required String translation,
     required DateTime createdAt,
+    @Default(Language.english) Language language,
     WordClass? wordClass,
     WordResult? lastResult,
   }) = _WordDto;
@@ -25,6 +27,7 @@ abstract class WordDto with _$WordDto {
     term: word.term,
     translation: word.translation,
     createdAt: word.createdAt,
+    language: word.language,
     wordClass: word.wordClass,
     lastResult: word.lastResult,
   );
@@ -34,6 +37,7 @@ abstract class WordDto with _$WordDto {
     term: term,
     translation: translation,
     createdAt: createdAt,
+    language: language,
     wordClass: wordClass,
     lastResult: lastResult,
   );

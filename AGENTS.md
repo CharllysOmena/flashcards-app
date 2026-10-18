@@ -6,11 +6,15 @@
 ## 1. Visão Geral
 
 Verso — app Flutter de flashcards de vocabulário, 100% local (sem backend, sem
-conta, sem analytics). O usuário cadastra palavras com tradução e classe
-gramatical opcional (`WordClass`, lista fixa), treina virando cards e agenda treinos
-(`Training`: horário, dias, quantidade e classe ou geral) que avisam por
-notificação local. Cada treino tem histórico próprio de dias feitos e perdidos
-(`TrainingRecord` + `buildTrainingLog`), além do calendário geral de dias treinados.
+conta, sem analytics). O usuário cadastra palavras com tradução, idioma
+(`Language`, lista fixa) e classe gramatical opcional (`WordClass`, lista fixa),
+treina virando cards e agenda treinos (`Training`: horário, dias, quantidade,
+idioma e classe ou geral) que avisam por notificação local. Um idioma ativo
+global (`LanguageRepository`, trocado pelo `LanguageSwitcher` no topo das abas)
+filtra a lista de palavras, o treino manual e os treinos agendados; palavras e
+treinos salvos antes de existir idioma são lidos como inglês. Cada treino tem
+histórico próprio de dias feitos e perdidos (`TrainingRecord` +
+`buildTrainingLog`), além do calendário geral de dias treinados.
 
 - **Nome:** Verso
 - **Plataformas:** Android e iOS (orientação retrato)
@@ -307,8 +311,10 @@ flutter run --dart-define=ENV=dev                # executar com ambiente
 - Sem pipeline CI/CD
 - Sem configuração de flavors/signing de release (`applicationId` ainda `com.example.flashcards`)
 - Ícone do app e ícone pequeno de notificação ainda são os padrões do Flutter
-- O texto da notificação é fixado no agendamento: se a quantidade de palavras
-  mudar depois, o número só é atualizado ao salvar o treino de novo
+- O texto da notificação (quantidade e idioma) é fixado no agendamento: se a
+  quantidade de palavras mudar depois, o número só é atualizado ao salvar o
+  treino de novo
+- Calendário de dias treinados e sequência são gerais, não separados por idioma
 - Dias "perdidos" de um treino são calculados pela agenda atual: editar os dias
   da semana reescreve o histórico passado
 - Palavras sem classe só entram em treinos gerais

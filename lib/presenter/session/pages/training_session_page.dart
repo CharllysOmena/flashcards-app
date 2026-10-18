@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flashcards/presenter/shared/colors.dart';
 import 'package:flashcards/presenter/shared/formatters.dart';
@@ -37,8 +38,9 @@ class TrainingSessionPage extends StatelessWidget {
                 key: ValueKey('loading'),
                 child: CircularProgressIndicator(),
               ),
-              empty: (wordClass) => _EmptySession(
+              empty: (language, wordClass) => _EmptySession(
                 key: const ValueKey('empty'),
+                language: language,
                 wordClass: wordClass,
                 onClose: () => _leave(context),
                 onAddWord: () => context.go(AppRoutes.wordNew),
@@ -172,11 +174,13 @@ class _SessionView extends StatelessWidget {
 class _EmptySession extends StatelessWidget {
   const _EmptySession({
     super.key,
+    required this.language,
     required this.wordClass,
     required this.onClose,
     required this.onAddWord,
   });
 
+  final Language? language;
   final WordClass? wordClass;
   final VoidCallback onClose;
   final VoidCallback onAddWord;
@@ -213,9 +217,7 @@ class _EmptySession extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    wordClass == null
-                        ? 'Cadastre pelo menos uma palavra para começar um treino.'
-                        : 'Este treino usa a classe ${wordClassLabel(wordClass).toLowerCase()}, e você ainda não tem palavras nela.',
+                    _emptyMessage(language, wordClass),
                     textAlign: TextAlign.center,
                     style: AppText.sans(
                       15,
@@ -237,4 +239,14 @@ class _EmptySession extends StatelessWidget {
       ],
     );
   }
+}
+
+String _emptyMessage(Language? language, WordClass? wordClass) {
+  if (wordClass != null) {
+    return 'Este treino usa a classe ${wordClassLabel(wordClass).toLowerCase()}, e você ainda não tem palavras nela.';
+  }
+  if (language != null) {
+    return 'Você ainda não tem palavras em ${languageLabel(language).toLowerCase()}.';
+  }
+  return 'Cadastre pelo menos uma palavra para começar um treino.';
 }

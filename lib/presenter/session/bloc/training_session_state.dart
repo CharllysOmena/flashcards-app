@@ -12,8 +12,10 @@ abstract class StreakDay with _$StreakDay {
 @freezed
 sealed class TrainingSessionState with _$TrainingSessionState {
   const factory TrainingSessionState.loading() = _SessionLoading;
-  const factory TrainingSessionState.empty({WordClass? wordClass}) =
-      _SessionEmpty;
+  const factory TrainingSessionState.empty({
+    Language? language,
+    WordClass? wordClass,
+  }) = _SessionEmpty;
   const factory TrainingSessionState.inProgress({
     required List<Word> words,
     required int index,

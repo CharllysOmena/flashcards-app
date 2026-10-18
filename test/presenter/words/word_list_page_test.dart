@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flashcards/presenter/shared/navigation.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +34,50 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Informe a palavra.'), findsNothing);
     expect(find.widgetWithText(AppBar, 'Nova palavra'), findsOneWidget);
+  });
+
+  testWidgets('the language switcher separates the words', (tester) async {
+    final env = await pumpApp(
+      tester,
+      initialLocation: AppRoutes.words,
+      words: [
+        ...fewWords,
+        buildWord('es', term: 'faro', language: Language.spanish),
+      ],
+    );
+
+    expect(find.text('3 palavras'), findsOneWidget);
+    expect(find.text('faro'), findsNothing);
+
+    await tester.tap(find.text('Inglês'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('language-spanish')));
+    await tester.pumpAndSettle();
+
+    expect(env.languages.active, Language.spanish);
+    expect(find.text('Espanhol'), findsOneWidget);
+    expect(find.text('1 palavra'), findsOneWidget);
+    expect(find.text('faro'), findsOneWidget);
+    expect(find.text('thorough'), findsNothing);
+
+    await tester.tap(find.text('Treino'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pratique com a sua palavra agora.'), findsOneWidget);
+    expect(find.text('Espanhol'), findsOneWidget);
+  });
+
+  testWidgets('a language without words invites to add one', (tester) async {
+    await pumpApp(
+      tester,
+      initialLocation: AppRoutes.words,
+      words: fewWords,
+      activeLanguage: Language.french,
+    );
+
+    expect(find.text('Nenhuma palavra em francês'), findsOneWidget);
+    await tester.tap(find.text('Cadastrar palavra'));
+    await tester.pumpAndSettle();
+    expect(find.text('Francês'), findsOneWidget);
   });
 
   testWidgets('lists words with translation and last result', (tester) async {

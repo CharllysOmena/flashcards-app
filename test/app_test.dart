@@ -1,4 +1,5 @@
 import 'package:flashcards/presenter/history/bloc/history_bloc.dart';
+import 'package:flashcards/presenter/language/bloc/language_bloc.dart';
 import 'package:flashcards/presenter/onboarding/bloc/onboarding_bloc.dart';
 import 'package:flashcards/presenter/session/bloc/training_session_bloc.dart';
 import 'package:flashcards/presenter/shared/navigation.dart';
@@ -28,6 +29,7 @@ void main() {
       getIt<TrainingFormBloc>(),
       getIt<TrainingSessionBloc>(),
       getIt<HistoryBloc>(),
+      getIt<LanguageBloc>(),
     ];
     expect(getIt<WordListBloc>(), isNot(same(blocs[1])));
     await tester.runAsync(() async {

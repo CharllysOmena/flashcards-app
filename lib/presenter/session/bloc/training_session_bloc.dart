@@ -1,6 +1,8 @@
 import 'dart:math';
 
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/repositories/language_repository.dart';
 import 'package:flashcards/domain/repositories/training_repository.dart';
 import 'package:flashcards/domain/repositories/training_history_repository.dart';
 import 'package:flashcards/domain/repositories/training_record_repository.dart';
@@ -21,6 +23,7 @@ class TrainingSessionBloc
     this._trainingRepository,
     this._recordRepository,
     this._historyRepository,
+    this._languageRepository,
     this._random,
     this._clock,
   ) : super(const TrainingSessionState.loading()) {
@@ -40,6 +43,7 @@ class TrainingSessionBloc
   final TrainingRepository _trainingRepository;
   final TrainingRecordRepository _recordRepository;
   final TrainingHistoryRepository _historyRepository;
+  final LanguageRepository _languageRepository;
   final Random _random;
   final Clock _clock;
 
@@ -51,16 +55,23 @@ class TrainingSessionBloc
     final training = trainingId == null
         ? null
         : await _trainingRepository.getById(trainingId);
+    final language =
+        training?.language ?? await _languageRepository.getActive();
     final wordClass = training?.wordClass;
     final allWords = await _wordRepository.getAll();
-    final words = [
+    final languageWords = [
       for (final word in allWords)
+        if (word.language == language) word,
+    ];
+    final words = [
+      for (final word in languageWords)
         if (wordClass == null || word.wordClass == wordClass) word,
     ]..shuffle(_random);
     if (words.isEmpty) {
       emit(
         TrainingSessionState.empty(
-          wordClass: allWords.isEmpty ? null : wordClass,
+          language: allWords.isEmpty ? null : language,
+          wordClass: languageWords.isEmpty ? null : wordClass,
         ),
       );
       return;

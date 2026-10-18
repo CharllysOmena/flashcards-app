@@ -1,4 +1,7 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/training.dart';
+import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/repositories/language_repository.dart';
 import 'package:flashcards/domain/repositories/training_history_repository.dart';
 import 'package:flashcards/domain/repositories/training_record_repository.dart';
 import 'package:flashcards/domain/repositories/training_repository.dart';
@@ -20,6 +23,7 @@ class TrainingBloc extends Bloc<TrainingEvent, TrainingState> {
     this._recordRepository,
     this._historyRepository,
     this._notificationService,
+    this._languageRepository,
     this._clock,
   ) : super(const TrainingState()) {
     on<TrainingEvent>(
@@ -35,23 +39,33 @@ class TrainingBloc extends Bloc<TrainingEvent, TrainingState> {
   final TrainingRecordRepository _recordRepository;
   final TrainingHistoryRepository _historyRepository;
   final NotificationService _notificationService;
+  final LanguageRepository _languageRepository;
   final Clock _clock;
 
   Future<void> _onStarted(Emitter<TrainingState> emit) async {
+    emit(state.copyWith(language: await _languageRepository.getActive()));
     await Future.wait([
       emit.forEach(
+        _languageRepository.watchActive(),
+        onData: (language) => state.copyWith(
+          language: language,
+          wordCount: _countWords(state.storedWords, language),
+          trainings: _trainingsOf(state.storedTrainings, language),
+        ),
+      ),
+      emit.forEach(
         _wordRepository.watchAll(),
-        onData: (words) =>
-            state.copyWith(isLoading: false, wordCount: words.length),
+        onData: (words) => state.copyWith(
+          isLoading: false,
+          storedWords: words,
+          wordCount: _countWords(words, state.language),
+        ),
       ),
       emit.forEach(
         _trainingRepository.watchAll(),
         onData: (trainings) => state.copyWith(
-          trainings: [...trainings]
-            ..sort(
-              (a, b) =>
-                  (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute),
-            ),
+          storedTrainings: trainings,
+          trainings: _trainingsOf(trainings, state.language),
         ),
       ),
       emit.forEach(
@@ -76,6 +90,15 @@ class TrainingBloc extends Bloc<TrainingEvent, TrainingState> {
       ),
     ]);
   }
+
+  int _countWords(List<Word> words, Language language) =>
+      words.where((word) => word.language == language).length;
+
+  List<Training> _trainingsOf(List<Training> trainings, Language language) =>
+      trainings.where((training) => training.language == language).toList()
+        ..sort(
+          (a, b) => (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute),
+        );
 
   Future<void> _onTrainingDeleted(String id) async {
     await _trainingRepository.delete(id);

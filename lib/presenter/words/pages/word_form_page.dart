@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flashcards/presenter/shared/colors.dart';
 import 'package:flashcards/presenter/shared/formatters.dart';
@@ -80,6 +81,22 @@ class WordFormPage extends StatelessWidget {
                                   : state.wordClass!.index + 1,
                               onChanged: (wordClass) => bloc.add(
                                 WordFormEvent.wordClassChanged(wordClass),
+                              ),
+                            ),
+                            const SizedBox(height: 22),
+                            AppSelectField<Language>(
+                              label: 'Idioma',
+                              hint: 'Selecione',
+                              options: [
+                                for (final language in Language.values)
+                                  (
+                                    value: language,
+                                    label: languageLabel(language),
+                                  ),
+                              ],
+                              selectedIndex: state.language.index,
+                              onChanged: (language) => bloc.add(
+                                WordFormEvent.languageChanged(language),
                               ),
                             ),
                           ],

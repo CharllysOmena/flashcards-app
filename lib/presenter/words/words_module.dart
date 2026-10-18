@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/repositories/language_repository.dart';
 import 'package:flashcards/domain/repositories/word_repository.dart';
 import 'package:flashcards/domain/services/clock.dart';
 import 'package:flashcards/presenter/shared/navigation.dart';
@@ -13,9 +14,16 @@ import 'pages/word_list_page.dart';
 abstract final class WordsDependencies {
   static void register(GetIt getIt) {
     getIt
-      ..registerFactory(() => WordListBloc(getIt<WordRepository>()))
       ..registerFactory(
-        () => WordFormBloc(getIt<WordRepository>(), getIt<Clock>()),
+        () =>
+            WordListBloc(getIt<WordRepository>(), getIt<LanguageRepository>()),
+      )
+      ..registerFactory(
+        () => WordFormBloc(
+          getIt<WordRepository>(),
+          getIt<LanguageRepository>(),
+          getIt<Clock>(),
+        ),
       );
   }
 }

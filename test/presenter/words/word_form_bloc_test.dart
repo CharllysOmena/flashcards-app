@@ -1,12 +1,15 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flashcards/presenter/words/bloc/word_form_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/fake_language_repository.dart';
 import '../../fakes/fake_word_repository.dart';
 import '../../helpers/builders.dart';
 
 void main() {
   late FakeWordRepository repository;
+  late FakeLanguageRepository languages;
   late WordFormBloc bloc;
 
   setUp(() {
@@ -18,7 +21,8 @@ void main() {
         lastResult: WordResult.forgotten,
       ),
     ]);
-    bloc = WordFormBloc(repository, fixedClock);
+    languages = FakeLanguageRepository();
+    bloc = WordFormBloc(repository, languages, fixedClock);
   });
 
   tearDown(() => bloc.close());
@@ -96,6 +100,32 @@ void main() {
     await pumpEventQueue();
     expect(bloc.state.status, WordFormStatus.saved);
     expect(repository.words.first.wordClass, isNull);
+  });
+
+  test('a new word starts in the active language', () async {
+    languages.active = Language.french;
+    bloc.add(const WordFormEvent.started());
+    await pumpEventQueue();
+    expect(bloc.state.language, Language.french);
+    bloc
+      ..add(const WordFormEvent.termChanged('phare'))
+      ..add(const WordFormEvent.translationChanged('farol'))
+      ..add(const WordFormEvent.submitted());
+    await pumpEventQueue();
+    expect(repository.words.first.language, Language.french);
+  });
+
+  test('an edited word keeps its language until it is changed', () async {
+    languages.active = Language.french;
+    bloc.add(const WordFormEvent.started(id: '1'));
+    await pumpEventQueue();
+    expect(bloc.state.language, Language.english);
+    bloc
+      ..add(const WordFormEvent.languageChanged(Language.german))
+      ..add(const WordFormEvent.submitted());
+    await pumpEventQueue();
+    expect(repository.words.single.language, Language.german);
+    expect(languages.active, Language.french);
   });
 
   test('submitting an edit keeps id, date and last result', () async {

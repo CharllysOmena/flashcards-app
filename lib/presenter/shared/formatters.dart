@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 
 const weekdayLabels = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
@@ -29,4 +30,17 @@ String wordClassLabel(WordClass? wordClass) => switch (wordClass) {
   WordClass.interjection => 'Interjeição',
   WordClass.expression => 'Expressão',
   null => 'Geral',
+};
+
+String languageLabel(Language language) => switch (language) {
+  Language.english => 'Inglês',
+  Language.spanish => 'Espanhol',
+  Language.french => 'Francês',
+  Language.german => 'Alemão',
+  Language.italian => 'Italiano',
+  Language.portuguese => 'Português',
+  Language.japanese => 'Japonês',
+  Language.korean => 'Coreano',
+  Language.mandarin => 'Mandarim',
+  Language.russian => 'Russo',
 };

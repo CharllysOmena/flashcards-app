@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/training.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -16,6 +17,7 @@ abstract class TrainingDto with _$TrainingDto {
     required List<int> weekdays,
     required int wordCount,
     required DateTime createdAt,
+    @Default(Language.english) Language language,
     WordClass? wordClass,
   }) = _TrainingDto;
 
@@ -29,6 +31,7 @@ abstract class TrainingDto with _$TrainingDto {
     weekdays: training.weekdays,
     wordCount: training.wordCount,
     createdAt: training.createdAt,
+    language: training.language,
     wordClass: training.wordClass,
   );
 
@@ -39,6 +42,7 @@ abstract class TrainingDto with _$TrainingDto {
     weekdays: weekdays,
     wordCount: wordCount,
     createdAt: createdAt,
+    language: language,
     wordClass: wordClass,
   );
 }

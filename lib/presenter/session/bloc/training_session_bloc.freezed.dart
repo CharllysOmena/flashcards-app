@@ -768,11 +768,11 @@ return finished(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( WordClass? wordClass)?  empty,TResult Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)?  inProgress,TResult Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)?  finished,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( Language? language,  WordClass? wordClass)?  empty,TResult Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)?  inProgress,TResult Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)?  finished,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SessionLoading() when loading != null:
 return loading();case _SessionEmpty() when empty != null:
-return empty(_that.wordClass);case _SessionInProgress() when inProgress != null:
+return empty(_that.language,_that.wordClass);case _SessionInProgress() when inProgress != null:
 return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId);case _SessionFinished() when finished != null:
 return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId);case _:
   return orElse();
@@ -792,11 +792,11 @@ return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.l
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( WordClass? wordClass)  empty,required TResult Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)  inProgress,required TResult Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)  finished,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( Language? language,  WordClass? wordClass)  empty,required TResult Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)  inProgress,required TResult Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)  finished,}) {final _that = this;
 switch (_that) {
 case _SessionLoading():
 return loading();case _SessionEmpty():
-return empty(_that.wordClass);case _SessionInProgress():
+return empty(_that.language,_that.wordClass);case _SessionInProgress():
 return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId);case _SessionFinished():
 return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId);}
 }
@@ -812,11 +812,11 @@ return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.l
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( WordClass? wordClass)?  empty,TResult? Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)?  inProgress,TResult? Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)?  finished,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( Language? language,  WordClass? wordClass)?  empty,TResult? Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)?  inProgress,TResult? Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)?  finished,}) {final _that = this;
 switch (_that) {
 case _SessionLoading() when loading != null:
 return loading();case _SessionEmpty() when empty != null:
-return empty(_that.wordClass);case _SessionInProgress() when inProgress != null:
+return empty(_that.language,_that.wordClass);case _SessionInProgress() when inProgress != null:
 return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId);case _SessionFinished() when finished != null:
 return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId);case _:
   return null;
@@ -862,9 +862,10 @@ String toString() {
 
 
 class _SessionEmpty implements TrainingSessionState {
-  const _SessionEmpty({this.wordClass});
+  const _SessionEmpty({this.language, this.wordClass});
   
 
+ final  Language? language;
  final  WordClass? wordClass;
 
 /// Create a copy of TrainingSessionState
@@ -877,18 +878,18 @@ _$SessionEmptyCopyWith<_SessionEmpty> get copyWith => __$SessionEmptyCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionEmpty&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionEmpty&&(identical(other.language, language) || other.language == language)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,wordClass);
+    return Object.hash(runtimeType,language,wordClass);
 }
 
 @override
 String toString() {
-    return 'TrainingSessionState.empty(wordClass: $wordClass)';
+    return 'TrainingSessionState.empty(language: $language, wordClass: $wordClass)';
 }
 
 
@@ -899,7 +900,7 @@ abstract mixin class _$SessionEmptyCopyWith<$Res> implements $TrainingSessionSta
   factory _$SessionEmptyCopyWith(_SessionEmpty value, $Res Function(_SessionEmpty) _then) = __$SessionEmptyCopyWithImpl;
 @useResult
 $Res call({
- WordClass? wordClass
+ Language? language, WordClass? wordClass
 });
 
 
@@ -916,9 +917,10 @@ class __$SessionEmptyCopyWithImpl<$Res>
 
 /// Create a copy of TrainingSessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? wordClass = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? language = freezed,Object? wordClass = freezed,}) {
   return _then(_SessionEmpty(
-wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
+language: freezed == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language?,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
 as WordClass?,
   ));
 }

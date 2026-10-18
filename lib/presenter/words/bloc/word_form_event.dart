@@ -8,6 +8,8 @@ sealed class WordFormEvent with _$WordFormEvent {
       _TranslationChanged;
   const factory WordFormEvent.wordClassChanged(WordClass? wordClass) =
       _WordClassChanged;
+  const factory WordFormEvent.languageChanged(Language language) =
+      _LanguageChanged;
   const factory WordFormEvent.submitted() = _WordFormSubmitted;
   const factory WordFormEvent.deleted() = _WordFormDeleted;
 }

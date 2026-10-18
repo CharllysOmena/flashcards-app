@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flashcards/data/repositories/word_repository_impl.dart';
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -85,6 +86,19 @@ void main() {
   test('reads legacy words stored without a class', () async {
     preferences.values[WordRepositoryImpl.storageKey] = '[{"id":"1","term":"a","translation":"b","createdAt":"2026-10-01T00:00:00.000"}]';
     expect((await repository.getAll()).single.wordClass, isNull);
+  });
+
+  test('reads legacy words stored without a language as english', () async {
+    preferences.values[WordRepositoryImpl.storageKey] = '[{"id":"1","term":"a","translation":"b","createdAt":"2026-10-01T00:00:00.000"}]';
+    expect((await repository.getAll()).single.language, Language.english);
+  });
+
+  test('persists the language', () async {
+    await repository.save(buildWord('es', language: Language.spanish));
+    expect(
+      (await WordRepositoryImpl(preferences).getById('es'))?.language,
+      Language.spanish,
+    );
   });
 
   test('a new instance reads what another one persisted', () async {

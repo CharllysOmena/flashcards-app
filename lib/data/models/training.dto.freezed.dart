@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TrainingDto {
 
- String get id; int get hour; int get minute; List<int> get weekdays; int get wordCount; DateTime get createdAt; WordClass? get wordClass;
+ String get id; int get hour; int get minute; List<int> get weekdays; int get wordCount; DateTime get createdAt; Language get language; WordClass? get wordClass;
 /// Create a copy of TrainingDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $TrainingDtoCopyWith<TrainingDto> get copyWith => _$TrainingDtoCopyWithImpl<Trai
 @override
 bool operator ==(Object other) {
   final _this = this as TrainingDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrainingDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.hour, _this.hour) || other.hour == _this.hour)&&(identical(other.minute, _this.minute) || other.minute == _this.minute)&&const DeepCollectionEquality().equals(other.weekdays, _this.weekdays)&&(identical(other.wordCount, _this.wordCount) || other.wordCount == _this.wordCount)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.wordClass, _this.wordClass) || other.wordClass == _this.wordClass));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrainingDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.hour, _this.hour) || other.hour == _this.hour)&&(identical(other.minute, _this.minute) || other.minute == _this.minute)&&const DeepCollectionEquality().equals(other.weekdays, _this.weekdays)&&(identical(other.wordCount, _this.wordCount) || other.wordCount == _this.wordCount)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.wordClass, _this.wordClass) || other.wordClass == _this.wordClass));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as TrainingDto;
-  return Object.hash(runtimeType,_this.id,_this.hour,_this.minute,const DeepCollectionEquality().hash(_this.weekdays),_this.wordCount,_this.createdAt,_this.wordClass);
+  return Object.hash(runtimeType,_this.id,_this.hour,_this.minute,const DeepCollectionEquality().hash(_this.weekdays),_this.wordCount,_this.createdAt,_this.language,_this.wordClass);
 }
 
 @override
 String toString() {
   final _this = this as TrainingDto;
-  return 'TrainingDto(id: ${_this.id}, hour: ${_this.hour}, minute: ${_this.minute}, weekdays: ${_this.weekdays}, wordCount: ${_this.wordCount}, createdAt: ${_this.createdAt}, wordClass: ${_this.wordClass})';
+  return 'TrainingDto(id: ${_this.id}, hour: ${_this.hour}, minute: ${_this.minute}, weekdays: ${_this.weekdays}, wordCount: ${_this.wordCount}, createdAt: ${_this.createdAt}, language: ${_this.language}, wordClass: ${_this.wordClass})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $TrainingDtoCopyWith<$Res>  {
   factory $TrainingDtoCopyWith(TrainingDto value, $Res Function(TrainingDto) _then) = _$TrainingDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, int hour, int minute, List<int> weekdays, int wordCount, DateTime createdAt, WordClass? wordClass
+ String id, int hour, int minute, List<int> weekdays, int wordCount, DateTime createdAt, Language language, WordClass? wordClass
 });
 
 
@@ -71,7 +71,7 @@ class _$TrainingDtoCopyWithImpl<$Res>
 
 /// Create a copy of TrainingDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? hour = null,Object? minute = null,Object? weekdays = null,Object? wordCount = null,Object? createdAt = null,Object? wordClass = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? hour = null,Object? minute = null,Object? weekdays = null,Object? wordCount = null,Object? createdAt = null,Object? language = null,Object? wordClass = freezed,}) {
   return _then(TrainingDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,hour: null == hour ? _self.hour : hour // ignore: cast_nullable_to_non_nullable
@@ -79,7 +79,8 @@ as int,minute: null == minute ? _self.minute : minute // ignore: cast_nullable_t
 as int,weekdays: null == weekdays ? _self.weekdays : weekdays // ignore: cast_nullable_to_non_nullable
 as List<int>,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
+as DateTime,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
 as WordClass?,
   ));
 }
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int hour,  int minute,  List<int> weekdays,  int wordCount,  DateTime createdAt,  WordClass? wordClass)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int hour,  int minute,  List<int> weekdays,  int wordCount,  DateTime createdAt,  Language language,  WordClass? wordClass)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TrainingDto() when $default != null:
-return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,_that.createdAt,_that.wordClass);case _:
+return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,_that.createdAt,_that.language,_that.wordClass);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int hour,  int minute,  List<int> weekdays,  int wordCount,  DateTime createdAt,  WordClass? wordClass)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int hour,  int minute,  List<int> weekdays,  int wordCount,  DateTime createdAt,  Language language,  WordClass? wordClass)  $default,) {final _that = this;
 switch (_that) {
 case _TrainingDto():
-return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,_that.createdAt,_that.wordClass);case _:
+return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,_that.createdAt,_that.language,_that.wordClass);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int hour,  int minute,  List<int> weekdays,  int wordCount,  DateTime createdAt,  WordClass? wordClass)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int hour,  int minute,  List<int> weekdays,  int wordCount,  DateTime createdAt,  Language language,  WordClass? wordClass)?  $default,) {final _that = this;
 switch (_that) {
 case _TrainingDto() when $default != null:
-return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,_that.createdAt,_that.wordClass);case _:
+return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,_that.createdAt,_that.language,_that.wordClass);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.id,_that.hour,_that.minute,_that.weekdays,_that.wordCount,
 @JsonSerializable()
 
 class _TrainingDto extends TrainingDto {
-  const _TrainingDto({required this.id, required this.hour, required this.minute, required  List<int> weekdays, required this.wordCount, required this.createdAt, this.wordClass}): _weekdays = weekdays,super._();
+  const _TrainingDto({required this.id, required this.hour, required this.minute, required  List<int> weekdays, required this.wordCount, required this.createdAt, this.language = Language.english, this.wordClass}): _weekdays = weekdays,super._();
   factory _TrainingDto.fromJson(Map<String, dynamic> json) => _$TrainingDtoFromJson(json);
 
 @override final  String id;
@@ -236,6 +237,7 @@ class _TrainingDto extends TrainingDto {
 
 @override final  int wordCount;
 @override final  DateTime createdAt;
+@override@JsonKey() final  Language language;
 @override final  WordClass? wordClass;
 
 /// Create a copy of TrainingDto
@@ -251,18 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrainingDto&&(identical(other.id, id) || other.id == id)&&(identical(other.hour, hour) || other.hour == hour)&&(identical(other.minute, minute) || other.minute == minute)&&const DeepCollectionEquality().equals(other.weekdays, _weekdays)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrainingDto&&(identical(other.id, id) || other.id == id)&&(identical(other.hour, hour) || other.hour == hour)&&(identical(other.minute, minute) || other.minute == minute)&&const DeepCollectionEquality().equals(other.weekdays, _weekdays)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.language, language) || other.language == language)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,hour,minute,const DeepCollectionEquality().hash(_weekdays),wordCount,createdAt,wordClass);
+    return Object.hash(runtimeType,id,hour,minute,const DeepCollectionEquality().hash(_weekdays),wordCount,createdAt,language,wordClass);
 }
 
 @override
 String toString() {
-    return 'TrainingDto(id: $id, hour: $hour, minute: $minute, weekdays: $weekdays, wordCount: $wordCount, createdAt: $createdAt, wordClass: $wordClass)';
+    return 'TrainingDto(id: $id, hour: $hour, minute: $minute, weekdays: $weekdays, wordCount: $wordCount, createdAt: $createdAt, language: $language, wordClass: $wordClass)';
 }
 
 
@@ -273,7 +275,7 @@ abstract mixin class _$TrainingDtoCopyWith<$Res> implements $TrainingDtoCopyWith
   factory _$TrainingDtoCopyWith(_TrainingDto value, $Res Function(_TrainingDto) _then) = __$TrainingDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int hour, int minute, List<int> weekdays, int wordCount, DateTime createdAt, WordClass? wordClass
+ String id, int hour, int minute, List<int> weekdays, int wordCount, DateTime createdAt, Language language, WordClass? wordClass
 });
 
 
@@ -290,7 +292,7 @@ class __$TrainingDtoCopyWithImpl<$Res>
 
 /// Create a copy of TrainingDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? hour = null,Object? minute = null,Object? weekdays = null,Object? wordCount = null,Object? createdAt = null,Object? wordClass = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? hour = null,Object? minute = null,Object? weekdays = null,Object? wordCount = null,Object? createdAt = null,Object? language = null,Object? wordClass = freezed,}) {
   return _then(_TrainingDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,hour: null == hour ? _self.hour : hour // ignore: cast_nullable_to_non_nullable
@@ -298,7 +300,8 @@ as int,minute: null == minute ? _self.minute : minute // ignore: cast_nullable_t
 as int,weekdays: null == weekdays ? _self._weekdays : weekdays // ignore: cast_nullable_to_non_nullable
 as List<int>,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
+as DateTime,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as Language,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
 as WordClass?,
   ));
 }

@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flashcards/presenter/shared/colors.dart';
 import 'package:flashcards/presenter/shared/formatters.dart';
@@ -92,6 +93,22 @@ class TrainingFormPage extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 14),
+                            AppSelectField<Language>(
+                              label: 'Idioma',
+                              hint: 'Selecione',
+                              options: [
+                                for (final language in Language.values)
+                                  (
+                                    value: language,
+                                    label: languageLabel(language),
+                                  ),
+                              ],
+                              selectedIndex: state.language.index,
+                              onChanged: (language) => bloc.add(
+                                TrainingFormEvent.languageChanged(language),
+                              ),
+                            ),
+                            const SizedBox(height: 22),
                             AppSelectField<WordClass?>(
                               label: 'Palavras',
                               hint: 'Selecione',
@@ -133,6 +150,7 @@ class TrainingFormPage extends StatelessWidget {
                               state.wordCount == TrainingFormBloc.minWordCount
                                   ? 'Mínimo de 1 palavra por treino.'
                                   : _availabilityText(
+                                      state.language,
                                       state.wordClass,
                                       state.totalWords,
                                     ),
@@ -158,10 +176,15 @@ class TrainingFormPage extends StatelessWidget {
   }
 }
 
-String _availabilityText(WordClass? wordClass, int totalWords) {
+String _availabilityText(
+  Language language,
+  WordClass? wordClass,
+  int totalWords,
+) {
+  final inLanguage = ' em ${languageLabel(language).toLowerCase()}';
   final suffix = wordClass == null
-      ? ''
-      : ' da classe ${wordClassLabel(wordClass).toLowerCase()}';
+      ? inLanguage
+      : ' da classe ${wordClassLabel(wordClass).toLowerCase()}$inLanguage';
   return switch (totalWords) {
     0 => 'Você ainda não tem palavras$suffix.',
     1 => 'Você tem 1 palavra cadastrada$suffix.',

@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/repositories/language_repository.dart';
 import 'package:flashcards/domain/repositories/training_history_repository.dart';
 import 'package:flashcards/domain/repositories/training_record_repository.dart';
 import 'package:flashcards/domain/repositories/training_repository.dart';
@@ -26,6 +27,7 @@ abstract final class TrainingDependencies {
           getIt<TrainingRecordRepository>(),
           getIt<TrainingHistoryRepository>(),
           getIt<NotificationService>(),
+          getIt<LanguageRepository>(),
           getIt<Clock>(),
         ),
       )
@@ -34,6 +36,7 @@ abstract final class TrainingDependencies {
           getIt<TrainingRepository>(),
           getIt<WordRepository>(),
           getIt<NotificationService>(),
+          getIt<LanguageRepository>(),
           getIt<Clock>(),
         ),
       )

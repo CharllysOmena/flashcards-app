@@ -1,7 +1,9 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flashcards/presenter/training/bloc/training_form_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/fake_language_repository.dart';
 import '../../fakes/fake_notification_service.dart';
 import '../../fakes/fake_training_repository.dart';
 import '../../fakes/fake_word_repository.dart';
@@ -11,10 +13,11 @@ void main() {
   late FakeWordRepository words;
   late FakeTrainingRepository trainings;
   late FakeNotificationService notifications;
+  late FakeLanguageRepository languages;
   late TrainingFormBloc bloc;
 
   TrainingFormBloc build() =>
-      TrainingFormBloc(trainings, words, notifications, fixedClock);
+      TrainingFormBloc(trainings, words, notifications, languages, fixedClock);
 
   setUp(() {
     words = FakeWordRepository([
@@ -24,6 +27,7 @@ void main() {
     ]);
     trainings = FakeTrainingRepository();
     notifications = FakeNotificationService();
+    languages = FakeLanguageRepository();
     bloc = build();
   });
 
@@ -39,6 +43,42 @@ void main() {
     expect(bloc.state.wordCount, 10);
     expect(bloc.state.totalWords, 6);
     expect(bloc.state.wordClass, isNull);
+  });
+
+  test('a new training uses the active language and its words', () async {
+    await words.save(buildWord('es1', language: Language.spanish));
+    await words.save(
+      buildWord('es2', language: Language.spanish, wordClass: WordClass.verb),
+    );
+    languages.active = Language.spanish;
+    bloc.add(const TrainingFormEvent.started());
+    await pumpEventQueue();
+    expect(bloc.state.language, Language.spanish);
+    expect(bloc.state.totalWords, 2);
+
+    bloc.add(const TrainingFormEvent.wordClassChanged(WordClass.verb));
+    await pumpEventQueue();
+    expect(bloc.state.totalWords, 1);
+
+    bloc.add(const TrainingFormEvent.languageChanged(Language.english));
+    await pumpEventQueue();
+    expect(bloc.state.totalWords, 2);
+
+    bloc
+      ..add(const TrainingFormEvent.languageChanged(Language.spanish))
+      ..add(const TrainingFormEvent.submitted());
+    await pumpEventQueue();
+    expect(trainings.trainings.single.language, Language.spanish);
+    expect(notifications.scheduled.single.languageLabel, 'Espanhol');
+    expect(notifications.scheduled.single.wordCount, 1);
+  });
+
+  test('an edited training keeps its own language', () async {
+    await trainings.save(buildTraining('r', language: Language.german));
+    bloc.add(const TrainingFormEvent.started(id: 'r'));
+    await pumpEventQueue();
+    expect(bloc.state.language, Language.german);
+    expect(bloc.state.totalWords, 0);
   });
 
   test('started with id loads the training', () async {

@@ -10,6 +10,7 @@ abstract class WordFormState with _$WordFormState {
     @Default('') String term,
     @Default('') String translation,
     WordClass? wordClass,
+    @Default(Language.english) Language language,
     @Default(false) bool termInvalid,
     @Default(false) bool translationInvalid,
   }) = _WordFormState;

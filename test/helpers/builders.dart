@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/training.dart';
 import 'package:flashcards/domain/entities/training_day.dart';
 import 'package:flashcards/domain/entities/training_record.dart';
@@ -13,11 +14,13 @@ Word buildWord(
   String? translation,
   WordClass? wordClass = WordClass.noun,
   WordResult? lastResult,
+  Language language = Language.english,
 }) => Word(
   id: id,
   term: term ?? 'term-$id',
   translation: translation ?? 'translation-$id',
   createdAt: DateTime(2026, 10, 1),
+  language: language,
   wordClass: wordClass,
   lastResult: lastResult,
 );
@@ -30,12 +33,14 @@ Training buildTraining(
   int wordCount = 10,
   WordClass? wordClass,
   DateTime? createdAt,
+  Language language = Language.english,
 }) => Training(
   id: id,
   hour: hour,
   minute: minute,
   weekdays: weekdays,
   wordCount: wordCount,
+  language: language,
   wordClass: wordClass,
   createdAt: createdAt ?? DateTime(2026, 10, 1),
 );

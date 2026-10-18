@@ -1,11 +1,14 @@
 import 'dart:math';
 
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/training.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/repositories/language_repository.dart';
 import 'package:flashcards/domain/repositories/training_repository.dart';
 import 'package:flashcards/domain/repositories/word_repository.dart';
 import 'package:flashcards/domain/services/clock.dart';
 import 'package:flashcards/domain/services/notification_service.dart';
+import 'package:flashcards/presenter/shared/formatters.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -18,6 +21,7 @@ class TrainingFormBloc extends Bloc<TrainingFormEvent, TrainingFormState> {
     this._trainingRepository,
     this._wordRepository,
     this._notificationService,
+    this._languageRepository,
     this._clock,
   ) : super(const TrainingFormState()) {
     on<TrainingFormEvent>(
@@ -28,6 +32,7 @@ class TrainingFormBloc extends Bloc<TrainingFormEvent, TrainingFormState> {
         allDaysSelected: () => _onWeekdaysReplaced(allDays, emit),
         weekdaysSelected: () => _onWeekdaysReplaced(workDays, emit),
         wordClassChanged: (wordClass) => _onWordClassChanged(wordClass, emit),
+        languageChanged: (language) => _onLanguageChanged(language, emit),
         countIncremented: () => _onCountChanged(state.wordCount + 1, emit),
         countDecremented: () => _onCountChanged(state.wordCount - 1, emit),
         submitted: () => _onSubmitted(emit),
@@ -42,15 +47,19 @@ class TrainingFormBloc extends Bloc<TrainingFormEvent, TrainingFormState> {
   final TrainingRepository _trainingRepository;
   final WordRepository _wordRepository;
   final NotificationService _notificationService;
+  final LanguageRepository _languageRepository;
   final Clock _clock;
 
   Future<void> _onStarted(String? id, Emitter<TrainingFormState> emit) async {
     final original = id == null ? null : await _trainingRepository.getById(id);
-    final totalWords = await _countWords(original?.wordClass);
+    final language =
+        original?.language ?? await _languageRepository.getActive();
+    final totalWords = await _countWords(language, original?.wordClass);
     emit(
       original == null
           ? TrainingFormState(
               status: TrainingFormStatus.editing,
+              language: language,
               totalWords: totalWords,
             )
           : TrainingFormState(
@@ -59,6 +68,7 @@ class TrainingFormBloc extends Bloc<TrainingFormEvent, TrainingFormState> {
               hour: original.hour,
               minute: original.minute,
               weekdays: [...original.weekdays]..sort(),
+              language: language,
               wordClass: original.wordClass,
               wordCount: original.wordCount,
               totalWords: totalWords,
@@ -95,8 +105,16 @@ class TrainingFormBloc extends Bloc<TrainingFormEvent, TrainingFormState> {
     WordClass? wordClass,
     Emitter<TrainingFormState> emit,
   ) async {
-    final totalWords = await _countWords(wordClass);
+    final totalWords = await _countWords(state.language, wordClass);
     emit(state.copyWith(wordClass: wordClass, totalWords: totalWords));
+  }
+
+  Future<void> _onLanguageChanged(
+    Language language,
+    Emitter<TrainingFormState> emit,
+  ) async {
+    final totalWords = await _countWords(language, state.wordClass);
+    emit(state.copyWith(language: language, totalWords: totalWords));
   }
 
   Future<void> _onCountChanged(
@@ -122,6 +140,7 @@ class TrainingFormBloc extends Bloc<TrainingFormEvent, TrainingFormState> {
       weekdays: state.weekdays,
       wordCount: state.wordCount,
       createdAt: state.original?.createdAt ?? now,
+      language: state.language,
       wordClass: state.wordClass,
     );
     final isFirstTraining = (await _trainingRepository.getAll()).isEmpty;
@@ -135,14 +154,19 @@ class TrainingFormBloc extends Bloc<TrainingFormEvent, TrainingFormState> {
       wordCount: state.totalWords == 0
           ? training.wordCount
           : min(training.wordCount, state.totalWords),
+      languageLabel: languageLabel(training.language),
     );
     emit(state.copyWith(status: TrainingFormStatus.saved));
   }
 
-  Future<int> _countWords(WordClass? wordClass) async {
+  Future<int> _countWords(Language language, WordClass? wordClass) async {
     final words = await _wordRepository.getAll();
-    return wordClass == null
-        ? words.length
-        : words.where((word) => word.wordClass == wordClass).length;
+    return words
+        .where(
+          (word) =>
+              word.language == language &&
+              (wordClass == null || word.wordClass == wordClass),
+        )
+        .length;
   }
 }

@@ -13,9 +13,12 @@ int notificationIdFor(String trainingId, int weekday) {
   return (hash % 200000000) * 10 + weekday;
 }
 
-String notificationBodyFor(int wordCount) => wordCount == 1
-    ? '1 palavra esperando por você'
-    : '$wordCount palavras esperando por você';
+String notificationBodyFor(int wordCount, String languageLabel) {
+  final language = languageLabel.toLowerCase();
+  return wordCount == 1
+      ? '1 palavra de $language esperando por você'
+      : '$wordCount palavras de $language esperando por você';
+}
 
 class LocalNotificationService implements NotificationService {
   LocalNotificationService(this._plugin);
@@ -83,13 +86,14 @@ class LocalNotificationService implements NotificationService {
   Future<void> scheduleTraining(
     Training training, {
     required int wordCount,
+    required String languageLabel,
   }) async {
     for (final weekday in training.weekdays) {
       try {
         await _plugin.zonedSchedule(
           id: notificationIdFor(training.id, weekday),
           title: notificationTitle,
-          body: notificationBodyFor(wordCount),
+          body: notificationBodyFor(wordCount, languageLabel),
           scheduledDate: _nextOccurrence(
             weekday,
             training.hour,

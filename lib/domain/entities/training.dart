@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'language.dart';
 import 'word.dart';
 
 part 'training.freezed.dart';
@@ -13,6 +14,7 @@ abstract class Training with _$Training {
     required List<int> weekdays,
     required int wordCount,
     required DateTime createdAt,
+    required Language language,
     WordClass? wordClass,
   }) = _Training;
 }

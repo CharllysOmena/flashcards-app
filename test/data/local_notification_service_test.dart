@@ -18,7 +18,13 @@ void main() {
   });
 
   test('notification body handles singular and plural', () {
-    expect(notificationBodyFor(1), '1 palavra esperando por você');
-    expect(notificationBodyFor(10), '10 palavras esperando por você');
+    expect(
+      notificationBodyFor(1, 'Inglês'),
+      '1 palavra de inglês esperando por você',
+    );
+    expect(
+      notificationBodyFor(10, 'Espanhol'),
+      '10 palavras de espanhol esperando por você',
+    );
   });
 }

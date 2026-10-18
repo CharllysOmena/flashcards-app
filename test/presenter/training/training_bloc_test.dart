@@ -1,6 +1,8 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/presenter/training/bloc/training_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/fake_language_repository.dart';
 import '../../fakes/fake_notification_service.dart';
 import '../../fakes/fake_training_repository.dart';
 import '../../fakes/fake_training_history_repository.dart';
@@ -14,6 +16,7 @@ void main() {
   late FakeTrainingRecordRepository records;
   late FakeTrainingHistoryRepository history;
   late FakeNotificationService notifications;
+  late FakeLanguageRepository languages;
   late TrainingBloc bloc;
 
   setUp(() {
@@ -31,12 +34,14 @@ void main() {
       buildDay(2026, 10, 7),
     ]);
     notifications = FakeNotificationService();
+    languages = FakeLanguageRepository();
     bloc = TrainingBloc(
       words,
       trainings,
       records,
       history,
       notifications,
+      languages,
       fixedClock,
     );
   });
@@ -79,6 +84,28 @@ void main() {
     expect(bloc.state.trainings.map((r) => r.id), ['early', 'noon', 'late']);
     expect(bloc.state.streak, 0);
     expect(bloc.state.hasHistory, isFalse);
+  });
+
+  test('shows only words and trainings of the active language', () async {
+    await words.save(buildWord('es', language: Language.spanish));
+    await trainings.save(
+      buildTraining('tarde', hour: 15, language: Language.spanish),
+    );
+    bloc.add(const TrainingEvent.started());
+    await pumpEventQueue();
+    expect(bloc.state.language, Language.english);
+    expect(bloc.state.wordCount, 2);
+    expect(bloc.state.trainings.map((r) => r.id), ['early', 'late']);
+
+    await languages.setActive(Language.spanish);
+    await pumpEventQueue();
+    expect(bloc.state.language, Language.spanish);
+    expect(bloc.state.wordCount, 1);
+    expect(bloc.state.trainings.map((r) => r.id), ['tarde']);
+
+    await words.save(buildWord('es2', language: Language.spanish));
+    await pumpEventQueue();
+    expect(bloc.state.wordCount, 2);
   });
 
   test('trainingDeleted deletes and cancels its notifications', () async {

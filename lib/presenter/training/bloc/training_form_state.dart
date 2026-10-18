@@ -10,6 +10,7 @@ abstract class TrainingFormState with _$TrainingFormState {
     @Default(8) int hour,
     @Default(0) int minute,
     @Default(<int>[1, 3, 5]) List<int> weekdays,
+    @Default(Language.english) Language language,
     WordClass? wordClass,
     @Default(10) int wordCount,
     @Default(0) int totalWords,

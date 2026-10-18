@@ -15,7 +15,10 @@ void main() {
     expect(find.text('Novo treino'), findsOneWidget);
     expect(find.text('08:00'), findsOneWidget);
     expect(find.text('10'), findsOneWidget);
-    expect(find.text('Você tem 24 palavras cadastradas.'), findsOneWidget);
+    expect(
+      find.text('Você tem 24 palavras cadastradas em inglês.'),
+      findsOneWidget,
+    );
     for (final label in ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']) {
       expect(find.text(label), findsOneWidget);
     }
@@ -168,7 +171,7 @@ void main() {
     await tester.tap(find.text('Verbo').last);
     await tester.pumpAndSettle();
     expect(
-      find.text('Você tem 2 palavras cadastradas da classe verbo.'),
+      find.text('Você tem 2 palavras cadastradas da classe verbo em inglês.'),
       findsOneWidget,
     );
 

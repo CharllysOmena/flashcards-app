@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/data/repositories/training_repository_impl.dart';
 import 'package:flashcards/domain/entities/word.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,6 +95,20 @@ void main() {
     expect(
       await TrainingRepositoryImpl(preferences, fixedClock).getAll(),
       migrated,
+    );
+  });
+
+  test('reads trainings stored without a language as english', () async {
+    preferences.values[TrainingRepositoryImpl.storageKey] = '[{"id":"1","hour":8,"minute":0,"weekdays":[1],"wordCount":3,"createdAt":"2026-10-01T00:00:00.000"}]';
+    expect((await repository.getAll()).single.language, Language.english);
+  });
+
+  test('persists the language', () async {
+    await repository.save(buildTraining('es', language: Language.spanish));
+    expect(
+      (await TrainingRepositoryImpl(preferences, fixedClock).getById('es'))
+          ?.language,
+      Language.spanish,
     );
   });
 

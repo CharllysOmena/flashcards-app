@@ -40,7 +40,7 @@ class LocalNotificationService implements NotificationService {
       tz.setLocalLocation(tz.getLocation(await _localTimezone()));
       await _plugin.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_notification'),
           iOS: DarwinInitializationSettings(
             requestAlertPermission: false,
             requestSoundPermission: false,

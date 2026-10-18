@@ -43,9 +43,13 @@ histórico próprio de dias feitos e perdidos (`TrainingRecord` +
 | `timezone` + `flutter_timezone` | Fuso local para agendar as notificações |
 | `intl` | Formatação de datas (nomes de mês em pt_BR) |
 | `build_runner` | Codegen |
+| `flutter_launcher_icons` + `flutter_native_splash` | Geração do ícone do app e da splash a partir de `assets/branding/` |
 | `flutter_lints` | Conjunto de lints recomendado pelo time Flutter |
 
-Fontes Fraunces e Inter (OFL) embutidas em `assets/fonts/`.
+Fontes Fraunces e Inter (OFL) embutidas em `assets/fonts/`. Marca (ícone, ícone
+adaptativo/temático, ícone de notificação, splash e marca tipográfica) em
+`assets/branding/`: SVGs-fonte com o "v" já em contorno e os PNGs exportados deles
+(fora do bundle do app).
 
 ## 3. Arquitetura
 
@@ -304,13 +308,14 @@ dart run build_runner build --delete-conflicting-outputs  # codegen
 flutter analyze                                  # análise estática
 flutter test                                     # testes
 flutter run --dart-define=ENV=dev                # executar com ambiente
+dart run flutter_launcher_icons                  # regenerar ícones (Android/iOS)
+dart run flutter_native_splash:create            # regenerar splash
 ```
 
 ## 16. Gaps e Pendências Conhecidas
 
 - Sem pipeline CI/CD
-- Sem configuração de flavors/signing de release (`applicationId` ainda `com.example.flashcards`)
-- Ícone do app e ícone pequeno de notificação ainda são os padrões do Flutter
+- Sem configuração de flavors/signing de release (o APK release ainda é assinado com a chave de debug; id `com.horizon.verso`)
 - O texto da notificação (quantidade e idioma) é fixado no agendamento: se a
   quantidade de palavras mudar depois, o número só é atualizado ao salvar o
   treino de novo

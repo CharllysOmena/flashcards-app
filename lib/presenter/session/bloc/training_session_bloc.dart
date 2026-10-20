@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/entities/word_filter.dart';
 import 'package:flashcards/domain/repositories/language_repository.dart';
 import 'package:flashcards/domain/repositories/training_repository.dart';
 import 'package:flashcards/domain/repositories/training_history_repository.dart';
@@ -29,7 +30,7 @@ class TrainingSessionBloc
   ) : super(const TrainingSessionState.loading()) {
     on<TrainingSessionEvent>(
       (event, emit) => event.when(
-        started: (trainingId) => _onStarted(trainingId, emit),
+        started: (trainingId, filter) => _onStarted(trainingId, filter, emit),
         flipped: () => _onFlipped(emit),
         answered: (remembered) => _onAnswered(remembered, emit),
         restarted: () => _onRestarted(emit),
@@ -49,9 +50,11 @@ class TrainingSessionBloc
 
   Future<void> _onStarted(
     String? trainingId,
+    WordFilter requestedFilter,
     Emitter<TrainingSessionState> emit,
   ) async {
     emit(const TrainingSessionState.loading());
+    final filter = trainingId == null ? requestedFilter : WordFilter.all;
     final training = trainingId == null
         ? null
         : await _trainingRepository.getById(trainingId);
@@ -63,15 +66,20 @@ class TrainingSessionBloc
       for (final word in allWords)
         if (word.language == language) word,
     ];
-    final words = [
+    final classWords = [
       for (final word in languageWords)
         if (wordClass == null || word.wordClass == wordClass) word,
+    ];
+    final words = [
+      for (final word in classWords)
+        if (filter.matches(word)) word,
     ]..shuffle(_random);
     if (words.isEmpty) {
       emit(
         TrainingSessionState.empty(
           language: allWords.isEmpty ? null : language,
           wordClass: languageWords.isEmpty ? null : wordClass,
+          filter: classWords.isEmpty ? WordFilter.all : filter,
         ),
       );
       return;
@@ -86,21 +94,24 @@ class TrainingSessionBloc
         isFlipped: false,
         answers: const [],
         trainingId: trainingId,
+        filter: filter,
       ),
     );
   }
 
   Future<void> _onFlipped(Emitter<TrainingSessionState> emit) async {
     state.whenOrNull(
-      inProgress: (words, index, isFlipped, answers, trainingId) => emit(
-        TrainingSessionState.inProgress(
-          words: words,
-          index: index,
-          isFlipped: !isFlipped,
-          answers: answers,
-          trainingId: trainingId,
-        ),
-      ),
+      inProgress: (words, index, isFlipped, answers, trainingId, filter) =>
+          emit(
+            TrainingSessionState.inProgress(
+              words: words,
+              index: index,
+              isFlipped: !isFlipped,
+              answers: answers,
+              trainingId: trainingId,
+              filter: filter,
+            ),
+          ),
     );
   }
 
@@ -109,7 +120,7 @@ class TrainingSessionBloc
     Emitter<TrainingSessionState> emit,
   ) async {
     await state.whenOrNull(
-      inProgress: (words, index, isFlipped, answers, trainingId) async {
+      inProgress: (words, index, isFlipped, answers, trainingId, filter) async {
         if (!isFlipped) {
           return;
         }
@@ -122,28 +133,30 @@ class TrainingSessionBloc
               isFlipped: false,
               answers: updated,
               trainingId: trainingId,
+              filter: filter,
             ),
           );
           return;
         }
-        await _finish(words, updated, trainingId, emit);
+        await _finish(words, updated, trainingId, filter, emit);
       },
     );
   }
 
   Future<void> _onRestarted(Emitter<TrainingSessionState> emit) {
-    final trainingId = state.maybeWhen(
-      inProgress: (_, _, _, _, trainingId) => trainingId,
-      finished: (_, _, _, _, _, trainingId) => trainingId,
-      orElse: () => null,
+    final (trainingId, filter) = state.maybeWhen(
+      inProgress: (_, _, _, _, trainingId, filter) => (trainingId, filter),
+      finished: (_, _, _, _, _, trainingId, filter) => (trainingId, filter),
+      orElse: () => (null, WordFilter.all),
     );
-    return _onStarted(trainingId, emit);
+    return _onStarted(trainingId, filter, emit);
   }
 
   Future<void> _finish(
     List<Word> words,
     List<bool> answers,
     String? trainingId,
+    WordFilter filter,
     Emitter<TrainingSessionState> emit,
   ) async {
     final rememberedCount = answers.where((answer) => answer).length;
@@ -184,6 +197,7 @@ class TrainingSessionBloc
             ),
         ],
         trainingId: trainingId,
+        filter: filter,
       ),
     );
   }

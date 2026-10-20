@@ -1,5 +1,6 @@
 import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/entities/word_filter.dart';
 
 const weekdayLabels = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
 
@@ -18,6 +19,12 @@ String formatWordCount(int count) =>
     count == 1 ? '1 palavra' : '$count palavras';
 
 String formatDayCount(int count) => count == 1 ? '1 dia' : '$count dias';
+
+String wordFilterLabel(WordFilter filter) => switch (filter) {
+  WordFilter.all => 'Todas',
+  WordFilter.forgotten => 'Erradas',
+  WordFilter.unseen => 'Novas',
+};
 
 String wordClassLabel(WordClass? wordClass) => switch (wordClass) {
   WordClass.noun => 'Substantivo',

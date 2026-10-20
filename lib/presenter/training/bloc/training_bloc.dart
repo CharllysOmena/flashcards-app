@@ -1,6 +1,7 @@
 import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/training.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/entities/word_filter.dart';
 import 'package:flashcards/domain/repositories/language_repository.dart';
 import 'package:flashcards/domain/repositories/training_history_repository.dart';
 import 'package:flashcards/domain/repositories/training_record_repository.dart';
@@ -50,6 +51,7 @@ class TrainingBloc extends Bloc<TrainingEvent, TrainingState> {
         onData: (language) => state.copyWith(
           language: language,
           wordCount: _countWords(state.storedWords, language),
+          filterCounts: _countByFilter(state.storedWords, language),
           trainings: _trainingsOf(state.storedTrainings, language),
         ),
       ),
@@ -59,6 +61,7 @@ class TrainingBloc extends Bloc<TrainingEvent, TrainingState> {
           isLoading: false,
           storedWords: words,
           wordCount: _countWords(words, state.language),
+          filterCounts: _countByFilter(words, state.language),
         ),
       ),
       emit.forEach(
@@ -93,6 +96,9 @@ class TrainingBloc extends Bloc<TrainingEvent, TrainingState> {
 
   int _countWords(List<Word> words, Language language) =>
       words.where((word) => word.language == language).length;
+
+  Map<WordFilter, int> _countByFilter(List<Word> words, Language language) =>
+      countWordsByFilter(words.where((word) => word.language == language));
 
   List<Training> _trainingsOf(List<Training> trainings, Language language) =>
       trainings.where((training) => training.language == language).toList()

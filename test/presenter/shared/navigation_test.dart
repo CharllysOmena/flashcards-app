@@ -1,7 +1,35 @@
+import 'package:flashcards/domain/entities/word_filter.dart';
 import 'package:flashcards/presenter/shared/navigation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  group('sessionFor', () {
+    test('keeps the plain session for every word', () {
+      expect(AppRoutes.sessionFor(), '/session');
+    });
+
+    test('adds the filter and reads it back', () {
+      final location = AppRoutes.sessionFor(filter: WordFilter.unseen);
+      expect(location, '/session?filter=unseen');
+      expect(AppRoutes.filterOf(Uri.parse(location)), WordFilter.unseen);
+    });
+
+    test('combines training and filter', () {
+      final uri = Uri.parse(
+        AppRoutes.sessionFor(trainingId: '7', filter: WordFilter.forgotten),
+      );
+      expect(uri.queryParameters, {'trainingId': '7', 'filter': 'forgotten'});
+    });
+
+    test('unknown or missing filters fall back to all', () {
+      expect(AppRoutes.filterOf(Uri.parse('/session')), WordFilter.all);
+      expect(
+        AppRoutes.filterOf(Uri.parse('/session?filter=x')),
+        WordFilter.all,
+      );
+    });
+  });
+
   group('initialLocationForPayload', () {
     test('opens the word list without a payload', () {
       expect(initialLocationForPayload(null), '/words');

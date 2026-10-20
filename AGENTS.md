@@ -8,7 +8,8 @@
 Verso — app Flutter de flashcards de vocabulário, 100% local (sem backend, sem
 conta, sem analytics). O usuário cadastra palavras com tradução, idioma
 (`Language`, lista fixa) e classe gramatical opcional (`WordClass`, lista fixa),
-treina virando cards e agenda treinos (`Training`: horário, dias, quantidade,
+treina virando cards (o treino manual filtra por `WordFilter`: todas, erradas
+na última vez ou nunca treinadas, pelo `Word.lastResult`) e agenda treinos (`Training`: horário, dias, quantidade,
 idioma e classe ou geral) que avisam por notificação local. Um idioma ativo
 global (`LanguageRepository`, trocado pelo `LanguageSwitcher` no topo das abas)
 filtra a lista de palavras, o treino manual e os treinos agendados; palavras e

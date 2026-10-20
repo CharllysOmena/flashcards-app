@@ -41,6 +41,7 @@ abstract final class SessionRoutes {
             TrainingSessionEvent.started(
               trainingId:
                   state.uri.queryParameters[AppRoutes.trainingIdParameter],
+              filter: AppRoutes.filterOf(state.uri),
             ),
           ),
         child: const TrainingSessionPage(),

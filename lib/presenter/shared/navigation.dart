@@ -1,3 +1,4 @@
+import 'package:flashcards/domain/entities/word_filter.dart';
 import 'package:flutter/widgets.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -13,6 +14,7 @@ abstract final class AppRoutes {
 
   static const fromParameter = 'from';
   static const trainingIdParameter = 'trainingId';
+  static const filterParameter = 'filter';
 
   static String wordEdit(String id) => '/words/${Uri.encodeComponent(id)}/edit';
 
@@ -22,12 +24,22 @@ abstract final class AppRoutes {
   static String trainingLog(String id) =>
       '/training/${Uri.encodeComponent(id)}';
 
-  static String sessionFor({String? trainingId}) => trainingId == null
-      ? session
-      : Uri(
-          path: session,
-          queryParameters: {trainingIdParameter: trainingId},
-        ).toString();
+  static String sessionFor({
+    String? trainingId,
+    WordFilter filter = WordFilter.all,
+  }) {
+    final parameters = {
+      trainingIdParameter: ?trainingId,
+      if (filter != WordFilter.all) filterParameter: filter.name,
+    };
+    return parameters.isEmpty
+        ? session
+        : Uri(path: session, queryParameters: parameters).toString();
+  }
+
+  static WordFilter filterOf(Uri uri) =>
+      WordFilter.values.asNameMap()[uri.queryParameters[filterParameter]] ??
+      WordFilter.all;
 }
 
 String initialLocationForPayload(String? payload) =>

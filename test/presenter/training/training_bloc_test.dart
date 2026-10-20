@@ -1,4 +1,6 @@
 import 'package:flashcards/domain/entities/language.dart';
+import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/entities/word_filter.dart';
 import 'package:flashcards/presenter/training/bloc/training_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -118,5 +120,30 @@ void main() {
     expect(notifications.cancelled, ['late']);
     expect(records.records.map((r) => r.trainingId), ['early']);
     expect(bloc.state.trainings.map((r) => r.id), ['early']);
+  });
+
+  test('counts the active language words by filter', () async {
+    words.store.replace([
+      buildWord('wrong', lastResult: WordResult.forgotten),
+      buildWord('known', lastResult: WordResult.remembered),
+      buildWord('new1'),
+      buildWord('new2'),
+      buildWord('es', language: Language.spanish),
+    ]);
+    bloc.add(const TrainingEvent.started());
+    await pumpEventQueue();
+    expect(bloc.state.filterCounts, {
+      WordFilter.all: 4,
+      WordFilter.forgotten: 1,
+      WordFilter.unseen: 2,
+    });
+
+    await languages.setActive(Language.spanish);
+    await pumpEventQueue();
+    expect(bloc.state.filterCounts, {
+      WordFilter.all: 1,
+      WordFilter.forgotten: 0,
+      WordFilter.unseen: 1,
+    });
   });
 }

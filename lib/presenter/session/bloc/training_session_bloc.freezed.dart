@@ -126,10 +126,10 @@ return restarted(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? trainingId)?  started,TResult Function()?  flipped,TResult Function( bool remembered)?  answered,TResult Function()?  restarted,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? trainingId,  WordFilter filter)?  started,TResult Function()?  flipped,TResult Function( bool remembered)?  answered,TResult Function()?  restarted,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SessionStarted() when started != null:
-return started(_that.trainingId);case _Flipped() when flipped != null:
+return started(_that.trainingId,_that.filter);case _Flipped() when flipped != null:
 return flipped();case _Answered() when answered != null:
 return answered(_that.remembered);case _Restarted() when restarted != null:
 return restarted();case _:
@@ -150,10 +150,10 @@ return restarted();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? trainingId)  started,required TResult Function()  flipped,required TResult Function( bool remembered)  answered,required TResult Function()  restarted,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? trainingId,  WordFilter filter)  started,required TResult Function()  flipped,required TResult Function( bool remembered)  answered,required TResult Function()  restarted,}) {final _that = this;
 switch (_that) {
 case _SessionStarted():
-return started(_that.trainingId);case _Flipped():
+return started(_that.trainingId,_that.filter);case _Flipped():
 return flipped();case _Answered():
 return answered(_that.remembered);case _Restarted():
 return restarted();}
@@ -170,10 +170,10 @@ return restarted();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? trainingId)?  started,TResult? Function()?  flipped,TResult? Function( bool remembered)?  answered,TResult? Function()?  restarted,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? trainingId,  WordFilter filter)?  started,TResult? Function()?  flipped,TResult? Function( bool remembered)?  answered,TResult? Function()?  restarted,}) {final _that = this;
 switch (_that) {
 case _SessionStarted() when started != null:
-return started(_that.trainingId);case _Flipped() when flipped != null:
+return started(_that.trainingId,_that.filter);case _Flipped() when flipped != null:
 return flipped();case _Answered() when answered != null:
 return answered(_that.remembered);case _Restarted() when restarted != null:
 return restarted();case _:
@@ -188,10 +188,11 @@ return restarted();case _:
 
 
 class _SessionStarted implements TrainingSessionEvent {
-  const _SessionStarted({this.trainingId});
+  const _SessionStarted({this.trainingId, this.filter = WordFilter.all});
   
 
  final  String? trainingId;
+@JsonKey() final  WordFilter filter;
 
 /// Create a copy of TrainingSessionEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -203,18 +204,18 @@ _$SessionStartedCopyWith<_SessionStarted> get copyWith => __$SessionStartedCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionStarted&&(identical(other.trainingId, trainingId) || other.trainingId == trainingId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionStarted&&(identical(other.trainingId, trainingId) || other.trainingId == trainingId)&&(identical(other.filter, filter) || other.filter == filter));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,trainingId);
+    return Object.hash(runtimeType,trainingId,filter);
 }
 
 @override
 String toString() {
-    return 'TrainingSessionEvent.started(trainingId: $trainingId)';
+    return 'TrainingSessionEvent.started(trainingId: $trainingId, filter: $filter)';
 }
 
 
@@ -225,7 +226,7 @@ abstract mixin class _$SessionStartedCopyWith<$Res> implements $TrainingSessionE
   factory _$SessionStartedCopyWith(_SessionStarted value, $Res Function(_SessionStarted) _then) = __$SessionStartedCopyWithImpl;
 @useResult
 $Res call({
- String? trainingId
+ String? trainingId, WordFilter filter
 });
 
 
@@ -242,10 +243,11 @@ class __$SessionStartedCopyWithImpl<$Res>
 
 /// Create a copy of TrainingSessionEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? trainingId = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? trainingId = freezed,Object? filter = null,}) {
   return _then(_SessionStarted(
 trainingId: freezed == trainingId ? _self.trainingId : trainingId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as WordFilter,
   ));
 }
 
@@ -768,13 +770,13 @@ return finished(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( Language? language,  WordClass? wordClass)?  empty,TResult Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)?  inProgress,TResult Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)?  finished,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( Language? language,  WordClass? wordClass,  WordFilter filter)?  empty,TResult Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId,  WordFilter filter)?  inProgress,TResult Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId,  WordFilter filter)?  finished,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SessionLoading() when loading != null:
 return loading();case _SessionEmpty() when empty != null:
-return empty(_that.language,_that.wordClass);case _SessionInProgress() when inProgress != null:
-return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId);case _SessionFinished() when finished != null:
-return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId);case _:
+return empty(_that.language,_that.wordClass,_that.filter);case _SessionInProgress() when inProgress != null:
+return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId,_that.filter);case _SessionFinished() when finished != null:
+return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId,_that.filter);case _:
   return orElse();
 
 }
@@ -792,13 +794,13 @@ return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.l
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( Language? language,  WordClass? wordClass)  empty,required TResult Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)  inProgress,required TResult Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)  finished,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( Language? language,  WordClass? wordClass,  WordFilter filter)  empty,required TResult Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId,  WordFilter filter)  inProgress,required TResult Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId,  WordFilter filter)  finished,}) {final _that = this;
 switch (_that) {
 case _SessionLoading():
 return loading();case _SessionEmpty():
-return empty(_that.language,_that.wordClass);case _SessionInProgress():
-return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId);case _SessionFinished():
-return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId);}
+return empty(_that.language,_that.wordClass,_that.filter);case _SessionInProgress():
+return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId,_that.filter);case _SessionFinished():
+return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId,_that.filter);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -812,13 +814,13 @@ return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.l
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( Language? language,  WordClass? wordClass)?  empty,TResult? Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId)?  inProgress,TResult? Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId)?  finished,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( Language? language,  WordClass? wordClass,  WordFilter filter)?  empty,TResult? Function( List<Word> words,  int index,  bool isFlipped,  List<bool> answers,  String? trainingId,  WordFilter filter)?  inProgress,TResult? Function( int total,  int remembered,  List<Word> toReview,  int streak,  List<StreakDay> lastDays,  String? trainingId,  WordFilter filter)?  finished,}) {final _that = this;
 switch (_that) {
 case _SessionLoading() when loading != null:
 return loading();case _SessionEmpty() when empty != null:
-return empty(_that.language,_that.wordClass);case _SessionInProgress() when inProgress != null:
-return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId);case _SessionFinished() when finished != null:
-return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId);case _:
+return empty(_that.language,_that.wordClass,_that.filter);case _SessionInProgress() when inProgress != null:
+return inProgress(_that.words,_that.index,_that.isFlipped,_that.answers,_that.trainingId,_that.filter);case _SessionFinished() when finished != null:
+return finished(_that.total,_that.remembered,_that.toReview,_that.streak,_that.lastDays,_that.trainingId,_that.filter);case _:
   return null;
 
 }
@@ -862,11 +864,12 @@ String toString() {
 
 
 class _SessionEmpty implements TrainingSessionState {
-  const _SessionEmpty({this.language, this.wordClass});
+  const _SessionEmpty({this.language, this.wordClass, this.filter = WordFilter.all});
   
 
  final  Language? language;
  final  WordClass? wordClass;
+@JsonKey() final  WordFilter filter;
 
 /// Create a copy of TrainingSessionState
 /// with the given fields replaced by the non-null parameter values.
@@ -878,18 +881,18 @@ _$SessionEmptyCopyWith<_SessionEmpty> get copyWith => __$SessionEmptyCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionEmpty&&(identical(other.language, language) || other.language == language)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionEmpty&&(identical(other.language, language) || other.language == language)&&(identical(other.wordClass, wordClass) || other.wordClass == wordClass)&&(identical(other.filter, filter) || other.filter == filter));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,language,wordClass);
+    return Object.hash(runtimeType,language,wordClass,filter);
 }
 
 @override
 String toString() {
-    return 'TrainingSessionState.empty(language: $language, wordClass: $wordClass)';
+    return 'TrainingSessionState.empty(language: $language, wordClass: $wordClass, filter: $filter)';
 }
 
 
@@ -900,7 +903,7 @@ abstract mixin class _$SessionEmptyCopyWith<$Res> implements $TrainingSessionSta
   factory _$SessionEmptyCopyWith(_SessionEmpty value, $Res Function(_SessionEmpty) _then) = __$SessionEmptyCopyWithImpl;
 @useResult
 $Res call({
- Language? language, WordClass? wordClass
+ Language? language, WordClass? wordClass, WordFilter filter
 });
 
 
@@ -917,11 +920,12 @@ class __$SessionEmptyCopyWithImpl<$Res>
 
 /// Create a copy of TrainingSessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? language = freezed,Object? wordClass = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? language = freezed,Object? wordClass = freezed,Object? filter = null,}) {
   return _then(_SessionEmpty(
 language: freezed == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as Language?,wordClass: freezed == wordClass ? _self.wordClass : wordClass // ignore: cast_nullable_to_non_nullable
-as WordClass?,
+as WordClass?,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as WordFilter,
   ));
 }
 
@@ -932,7 +936,7 @@ as WordClass?,
 
 
 class _SessionInProgress implements TrainingSessionState {
-  const _SessionInProgress({required  List<Word> words, required this.index, required this.isFlipped, required  List<bool> answers, this.trainingId}): _words = words,_answers = answers;
+  const _SessionInProgress({required  List<Word> words, required this.index, required this.isFlipped, required  List<bool> answers, this.trainingId, this.filter = WordFilter.all}): _words = words,_answers = answers;
   
 
  final  List<Word> _words;
@@ -952,6 +956,7 @@ class _SessionInProgress implements TrainingSessionState {
 }
 
  final  String? trainingId;
+@JsonKey() final  WordFilter filter;
 
 /// Create a copy of TrainingSessionState
 /// with the given fields replaced by the non-null parameter values.
@@ -963,18 +968,18 @@ _$SessionInProgressCopyWith<_SessionInProgress> get copyWith => __$SessionInProg
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionInProgress&&const DeepCollectionEquality().equals(other.words, _words)&&(identical(other.index, index) || other.index == index)&&(identical(other.isFlipped, isFlipped) || other.isFlipped == isFlipped)&&const DeepCollectionEquality().equals(other.answers, _answers)&&(identical(other.trainingId, trainingId) || other.trainingId == trainingId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionInProgress&&const DeepCollectionEquality().equals(other.words, _words)&&(identical(other.index, index) || other.index == index)&&(identical(other.isFlipped, isFlipped) || other.isFlipped == isFlipped)&&const DeepCollectionEquality().equals(other.answers, _answers)&&(identical(other.trainingId, trainingId) || other.trainingId == trainingId)&&(identical(other.filter, filter) || other.filter == filter));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_words),index,isFlipped,const DeepCollectionEquality().hash(_answers),trainingId);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_words),index,isFlipped,const DeepCollectionEquality().hash(_answers),trainingId,filter);
 }
 
 @override
 String toString() {
-    return 'TrainingSessionState.inProgress(words: $words, index: $index, isFlipped: $isFlipped, answers: $answers, trainingId: $trainingId)';
+    return 'TrainingSessionState.inProgress(words: $words, index: $index, isFlipped: $isFlipped, answers: $answers, trainingId: $trainingId, filter: $filter)';
 }
 
 
@@ -985,7 +990,7 @@ abstract mixin class _$SessionInProgressCopyWith<$Res> implements $TrainingSessi
   factory _$SessionInProgressCopyWith(_SessionInProgress value, $Res Function(_SessionInProgress) _then) = __$SessionInProgressCopyWithImpl;
 @useResult
 $Res call({
- List<Word> words, int index, bool isFlipped, List<bool> answers, String? trainingId
+ List<Word> words, int index, bool isFlipped, List<bool> answers, String? trainingId, WordFilter filter
 });
 
 
@@ -1002,14 +1007,15 @@ class __$SessionInProgressCopyWithImpl<$Res>
 
 /// Create a copy of TrainingSessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? words = null,Object? index = null,Object? isFlipped = null,Object? answers = null,Object? trainingId = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? words = null,Object? index = null,Object? isFlipped = null,Object? answers = null,Object? trainingId = freezed,Object? filter = null,}) {
   return _then(_SessionInProgress(
 words: null == words ? _self._words : words // ignore: cast_nullable_to_non_nullable
 as List<Word>,index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
 as int,isFlipped: null == isFlipped ? _self.isFlipped : isFlipped // ignore: cast_nullable_to_non_nullable
 as bool,answers: null == answers ? _self._answers : answers // ignore: cast_nullable_to_non_nullable
 as List<bool>,trainingId: freezed == trainingId ? _self.trainingId : trainingId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as WordFilter,
   ));
 }
 
@@ -1020,7 +1026,7 @@ as String?,
 
 
 class _SessionFinished implements TrainingSessionState {
-  const _SessionFinished({required this.total, required this.remembered, required  List<Word> toReview, required this.streak, required  List<StreakDay> lastDays, this.trainingId}): _toReview = toReview,_lastDays = lastDays;
+  const _SessionFinished({required this.total, required this.remembered, required  List<Word> toReview, required this.streak, required  List<StreakDay> lastDays, this.trainingId, this.filter = WordFilter.all}): _toReview = toReview,_lastDays = lastDays;
   
 
  final  int total;
@@ -1041,6 +1047,7 @@ class _SessionFinished implements TrainingSessionState {
 }
 
  final  String? trainingId;
+@JsonKey() final  WordFilter filter;
 
 /// Create a copy of TrainingSessionState
 /// with the given fields replaced by the non-null parameter values.
@@ -1052,18 +1059,18 @@ _$SessionFinishedCopyWith<_SessionFinished> get copyWith => __$SessionFinishedCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionFinished&&(identical(other.total, total) || other.total == total)&&(identical(other.remembered, remembered) || other.remembered == remembered)&&const DeepCollectionEquality().equals(other.toReview, _toReview)&&(identical(other.streak, streak) || other.streak == streak)&&const DeepCollectionEquality().equals(other.lastDays, _lastDays)&&(identical(other.trainingId, trainingId) || other.trainingId == trainingId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionFinished&&(identical(other.total, total) || other.total == total)&&(identical(other.remembered, remembered) || other.remembered == remembered)&&const DeepCollectionEquality().equals(other.toReview, _toReview)&&(identical(other.streak, streak) || other.streak == streak)&&const DeepCollectionEquality().equals(other.lastDays, _lastDays)&&(identical(other.trainingId, trainingId) || other.trainingId == trainingId)&&(identical(other.filter, filter) || other.filter == filter));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,total,remembered,const DeepCollectionEquality().hash(_toReview),streak,const DeepCollectionEquality().hash(_lastDays),trainingId);
+    return Object.hash(runtimeType,total,remembered,const DeepCollectionEquality().hash(_toReview),streak,const DeepCollectionEquality().hash(_lastDays),trainingId,filter);
 }
 
 @override
 String toString() {
-    return 'TrainingSessionState.finished(total: $total, remembered: $remembered, toReview: $toReview, streak: $streak, lastDays: $lastDays, trainingId: $trainingId)';
+    return 'TrainingSessionState.finished(total: $total, remembered: $remembered, toReview: $toReview, streak: $streak, lastDays: $lastDays, trainingId: $trainingId, filter: $filter)';
 }
 
 
@@ -1074,7 +1081,7 @@ abstract mixin class _$SessionFinishedCopyWith<$Res> implements $TrainingSession
   factory _$SessionFinishedCopyWith(_SessionFinished value, $Res Function(_SessionFinished) _then) = __$SessionFinishedCopyWithImpl;
 @useResult
 $Res call({
- int total, int remembered, List<Word> toReview, int streak, List<StreakDay> lastDays, String? trainingId
+ int total, int remembered, List<Word> toReview, int streak, List<StreakDay> lastDays, String? trainingId, WordFilter filter
 });
 
 
@@ -1091,7 +1098,7 @@ class __$SessionFinishedCopyWithImpl<$Res>
 
 /// Create a copy of TrainingSessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? total = null,Object? remembered = null,Object? toReview = null,Object? streak = null,Object? lastDays = null,Object? trainingId = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? total = null,Object? remembered = null,Object? toReview = null,Object? streak = null,Object? lastDays = null,Object? trainingId = freezed,Object? filter = null,}) {
   return _then(_SessionFinished(
 total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as int,remembered: null == remembered ? _self.remembered : remembered // ignore: cast_nullable_to_non_nullable
@@ -1099,7 +1106,8 @@ as int,toReview: null == toReview ? _self._toReview : toReview // ignore: cast_n
 as List<Word>,streak: null == streak ? _self.streak : streak // ignore: cast_nullable_to_non_nullable
 as int,lastDays: null == lastDays ? _self._lastDays : lastDays // ignore: cast_nullable_to_non_nullable
 as List<StreakDay>,trainingId: freezed == trainingId ? _self.trainingId : trainingId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as WordFilter,
   ));
 }
 

@@ -15,6 +15,7 @@ sealed class TrainingSessionState with _$TrainingSessionState {
   const factory TrainingSessionState.empty({
     Language? language,
     WordClass? wordClass,
+    @Default(WordFilter.all) WordFilter filter,
   }) = _SessionEmpty;
   const factory TrainingSessionState.inProgress({
     required List<Word> words,
@@ -22,6 +23,7 @@ sealed class TrainingSessionState with _$TrainingSessionState {
     required bool isFlipped,
     required List<bool> answers,
     String? trainingId,
+    @Default(WordFilter.all) WordFilter filter,
   }) = _SessionInProgress;
   const factory TrainingSessionState.finished({
     required int total,
@@ -30,5 +32,6 @@ sealed class TrainingSessionState with _$TrainingSessionState {
     required int streak,
     required List<StreakDay> lastDays,
     String? trainingId,
+    @Default(WordFilter.all) WordFilter filter,
   }) = _SessionFinished;
 }

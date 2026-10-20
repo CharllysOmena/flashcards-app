@@ -192,10 +192,15 @@ void main() {
     expect(find.text('2 palavras'), findsOneWidget);
   });
 
-  testWidgets('"Treinar agora" opens the session', (tester) async {
+  testWidgets('"Treinar agora" asks what to train and opens the session', (
+    tester,
+  ) async {
     await pumpApp(tester, initialLocation: AppRoutes.words, words: fewWords);
 
     await tester.tap(find.text('Treinar agora'));
+    await tester.pumpAndSettle();
+    expect(find.text('O que você quer treinar?'), findsOneWidget);
+    await tester.tap(find.text('Todas'));
     await tester.pumpAndSettle();
     expect(find.text('1 de 3'), findsOneWidget);
     expect(find.text('Ver tradução'), findsOneWidget);

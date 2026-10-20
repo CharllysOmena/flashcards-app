@@ -1,5 +1,6 @@
 import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/entities/word_filter.dart';
 import 'package:flashcards/presenter/shared/colors.dart';
 import 'package:flashcards/presenter/shared/formatters.dart';
 import 'package:flashcards/presenter/shared/navigation.dart';
@@ -38,26 +39,31 @@ class TrainingSessionPage extends StatelessWidget {
                 key: ValueKey('loading'),
                 child: CircularProgressIndicator(),
               ),
-              empty: (language, wordClass) => _EmptySession(
+              empty: (language, wordClass, filter) => _EmptySession(
                 key: const ValueKey('empty'),
                 language: language,
                 wordClass: wordClass,
+                filter: filter,
                 onClose: () => _leave(context),
                 onAddWord: () => context.go(AppRoutes.wordNew),
+                onTrainAll: () =>
+                    bloc.add(const TrainingSessionEvent.started()),
               ),
-              inProgress: (words, index, isFlipped, answers, _) => _SessionView(
-                key: const ValueKey('session'),
-                words: words,
-                index: index,
-                isFlipped: isFlipped,
-                lastAnswer: answers.lastOrNull,
-                onClose: () => _leave(context),
-                onFlip: () => bloc.add(const TrainingSessionEvent.flipped()),
-                onAnswer: (remembered) => bloc.add(
-                  TrainingSessionEvent.answered(remembered: remembered),
-                ),
-              ),
-              finished: (total, remembered, toReview, streak, lastDays, _) =>
+              inProgress: (words, index, isFlipped, answers, _, _) =>
+                  _SessionView(
+                    key: const ValueKey('session'),
+                    words: words,
+                    index: index,
+                    isFlipped: isFlipped,
+                    lastAnswer: answers.lastOrNull,
+                    onClose: () => _leave(context),
+                    onFlip: () =>
+                        bloc.add(const TrainingSessionEvent.flipped()),
+                    onAnswer: (remembered) => bloc.add(
+                      TrainingSessionEvent.answered(remembered: remembered),
+                    ),
+                  ),
+              finished: (total, remembered, toReview, streak, lastDays, _, _) =>
                   SessionSummary(
                     key: const ValueKey('summary'),
                     total: total,
@@ -176,14 +182,18 @@ class _EmptySession extends StatelessWidget {
     super.key,
     required this.language,
     required this.wordClass,
+    required this.filter,
     required this.onClose,
     required this.onAddWord,
+    required this.onTrainAll,
   });
 
   final Language? language;
   final WordClass? wordClass;
+  final WordFilter filter;
   final VoidCallback onClose;
   final VoidCallback onAddWord;
+  final VoidCallback onTrainAll;
 
   @override
   Widget build(BuildContext context) {
@@ -217,7 +227,7 @@ class _EmptySession extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    _emptyMessage(language, wordClass),
+                    _emptyMessage(language, wordClass, filter),
                     textAlign: TextAlign.center,
                     style: AppText.sans(
                       15,
@@ -226,11 +236,17 @@ class _EmptySession extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  PrimaryButton(
-                    label: 'Cadastrar palavra',
-                    icon: Icons.add_rounded,
-                    onPressed: onAddWord,
-                  ),
+                  if (filter == WordFilter.all)
+                    PrimaryButton(
+                      label: 'Cadastrar palavra',
+                      icon: Icons.add_rounded,
+                      onPressed: onAddWord,
+                    )
+                  else
+                    PrimaryButton(
+                      label: 'Treinar todas',
+                      onPressed: onTrainAll,
+                    ),
                 ],
               ),
             ),
@@ -241,7 +257,22 @@ class _EmptySession extends StatelessWidget {
   }
 }
 
-String _emptyMessage(Language? language, WordClass? wordClass) {
+String _emptyMessage(
+  Language? language,
+  WordClass? wordClass,
+  WordFilter filter,
+) {
+  final inLanguage = language == null
+      ? ''
+      : ' em ${languageLabel(language).toLowerCase()}';
+  switch (filter) {
+    case WordFilter.forgotten:
+      return 'Nenhuma palavra errada$inLanguage. Bom sinal!';
+    case WordFilter.unseen:
+      return 'Todas as palavras$inLanguage já foram treinadas.';
+    case WordFilter.all:
+      break;
+  }
   if (wordClass != null) {
     return 'Este treino usa a classe ${wordClassLabel(wordClass).toLowerCase()}, e você ainda não tem palavras nela.';
   }

@@ -1,5 +1,6 @@
 import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/entities/word_filter.dart';
 import 'package:flashcards/presenter/language/widgets/active_language_switcher.dart';
 import 'package:flashcards/presenter/shared/colors.dart';
 import 'package:flashcards/presenter/shared/formatters.dart';
@@ -8,6 +9,7 @@ import 'package:flashcards/presenter/shared/themes.dart';
 import 'package:flashcards/presenter/shared/widgets/app_buttons.dart';
 import 'package:flashcards/presenter/shared/widgets/confirm_dialog.dart';
 import 'package:flashcards/presenter/shared/widgets/panel_card.dart';
+import 'package:flashcards/presenter/shared/widgets/word_filter_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -46,7 +48,7 @@ class WordListPage extends StatelessWidget {
                 allWords.isEmpty
                 ? _EmptyWords(language: storedWords.isEmpty ? null : language)
                 : _WordList(
-                    total: allWords.length,
+                    allWords: allWords,
                     words: visibleWords,
                     query: query,
                   ),
@@ -59,18 +61,19 @@ class WordListPage extends StatelessWidget {
 
 class _WordList extends StatelessWidget {
   const _WordList({
-    required this.total,
+    required this.allWords,
     required this.words,
     required this.query,
   });
 
-  final int total;
+  final List<Word> allWords;
   final List<Word> words;
   final String query;
 
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<WordListBloc>();
+    final total = allWords.length;
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 96),
       children: [
@@ -98,7 +101,15 @@ class _WordList extends StatelessWidget {
                 label: 'Treinar agora',
                 height: 44,
                 expanded: false,
-                onPressed: () => context.push(AppRoutes.session),
+                onPressed: () async {
+                  final filter = await showWordFilterSheet(
+                    context,
+                    counts: countWordsByFilter(allWords),
+                  );
+                  if (filter != null && context.mounted) {
+                    await context.push(AppRoutes.sessionFor(filter: filter));
+                  }
+                },
               ),
             ],
           ),

@@ -6,6 +6,7 @@ import 'package:flashcards/presenter/shared/themes.dart';
 import 'package:flashcards/presenter/shared/widgets/app_buttons.dart';
 import 'package:flashcards/presenter/shared/widgets/confirm_dialog.dart';
 import 'package:flashcards/presenter/shared/widgets/panel_card.dart';
+import 'package:flashcards/presenter/shared/widgets/word_filter_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -58,7 +59,17 @@ class TrainingPage extends StatelessWidget {
                     PrimaryButton(
                       label: 'Começar treino',
                       onPressed: hasWords
-                          ? () => context.push(AppRoutes.session)
+                          ? () async {
+                              final filter = await showWordFilterSheet(
+                                context,
+                                counts: state.filterCounts,
+                              );
+                              if (filter != null && context.mounted) {
+                                await context.push(
+                                  AppRoutes.sessionFor(filter: filter),
+                                );
+                              }
+                            }
                           : null,
                     ),
                     if (!hasWords) ...[

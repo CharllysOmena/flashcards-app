@@ -275,7 +275,7 @@ as String,
 /// @nodoc
 mixin _$TrainingState {
 
- bool get isLoading; Language get language; List<Word> get storedWords; List<Training> get storedTrainings; int get wordCount; List<Training> get trainings; Set<String> get doneTodayIds; int get todayWeekday; int get streak; bool get hasHistory;
+ bool get isLoading; Language get language; List<Word> get storedWords; List<Training> get storedTrainings; int get wordCount; Map<WordFilter, int> get filterCounts; List<Training> get trainings; Set<String> get doneTodayIds; int get todayWeekday; int get streak; bool get hasHistory;
 /// Create a copy of TrainingState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -287,20 +287,20 @@ $TrainingStateCopyWith<TrainingState> get copyWith => _$TrainingStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as TrainingState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrainingState&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.language, _this.language) || other.language == _this.language)&&const DeepCollectionEquality().equals(other.storedWords, _this.storedWords)&&const DeepCollectionEquality().equals(other.storedTrainings, _this.storedTrainings)&&(identical(other.wordCount, _this.wordCount) || other.wordCount == _this.wordCount)&&const DeepCollectionEquality().equals(other.trainings, _this.trainings)&&const DeepCollectionEquality().equals(other.doneTodayIds, _this.doneTodayIds)&&(identical(other.todayWeekday, _this.todayWeekday) || other.todayWeekday == _this.todayWeekday)&&(identical(other.streak, _this.streak) || other.streak == _this.streak)&&(identical(other.hasHistory, _this.hasHistory) || other.hasHistory == _this.hasHistory));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrainingState&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.language, _this.language) || other.language == _this.language)&&const DeepCollectionEquality().equals(other.storedWords, _this.storedWords)&&const DeepCollectionEquality().equals(other.storedTrainings, _this.storedTrainings)&&(identical(other.wordCount, _this.wordCount) || other.wordCount == _this.wordCount)&&const DeepCollectionEquality().equals(other.filterCounts, _this.filterCounts)&&const DeepCollectionEquality().equals(other.trainings, _this.trainings)&&const DeepCollectionEquality().equals(other.doneTodayIds, _this.doneTodayIds)&&(identical(other.todayWeekday, _this.todayWeekday) || other.todayWeekday == _this.todayWeekday)&&(identical(other.streak, _this.streak) || other.streak == _this.streak)&&(identical(other.hasHistory, _this.hasHistory) || other.hasHistory == _this.hasHistory));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TrainingState;
-  return Object.hash(runtimeType,_this.isLoading,_this.language,const DeepCollectionEquality().hash(_this.storedWords),const DeepCollectionEquality().hash(_this.storedTrainings),_this.wordCount,const DeepCollectionEquality().hash(_this.trainings),const DeepCollectionEquality().hash(_this.doneTodayIds),_this.todayWeekday,_this.streak,_this.hasHistory);
+  return Object.hash(runtimeType,_this.isLoading,_this.language,const DeepCollectionEquality().hash(_this.storedWords),const DeepCollectionEquality().hash(_this.storedTrainings),_this.wordCount,const DeepCollectionEquality().hash(_this.filterCounts),const DeepCollectionEquality().hash(_this.trainings),const DeepCollectionEquality().hash(_this.doneTodayIds),_this.todayWeekday,_this.streak,_this.hasHistory);
 }
 
 @override
 String toString() {
   final _this = this as TrainingState;
-  return 'TrainingState(isLoading: ${_this.isLoading}, language: ${_this.language}, storedWords: ${_this.storedWords}, storedTrainings: ${_this.storedTrainings}, wordCount: ${_this.wordCount}, trainings: ${_this.trainings}, doneTodayIds: ${_this.doneTodayIds}, todayWeekday: ${_this.todayWeekday}, streak: ${_this.streak}, hasHistory: ${_this.hasHistory})';
+  return 'TrainingState(isLoading: ${_this.isLoading}, language: ${_this.language}, storedWords: ${_this.storedWords}, storedTrainings: ${_this.storedTrainings}, wordCount: ${_this.wordCount}, filterCounts: ${_this.filterCounts}, trainings: ${_this.trainings}, doneTodayIds: ${_this.doneTodayIds}, todayWeekday: ${_this.todayWeekday}, streak: ${_this.streak}, hasHistory: ${_this.hasHistory})';
 }
 
 
@@ -311,7 +311,7 @@ abstract mixin class $TrainingStateCopyWith<$Res>  {
   factory $TrainingStateCopyWith(TrainingState value, $Res Function(TrainingState) _then) = _$TrainingStateCopyWithImpl;
 @useResult
 $Res call({
- bool isLoading, Language language, List<Word> storedWords, List<Training> storedTrainings, int wordCount, List<Training> trainings, Set<String> doneTodayIds, int todayWeekday, int streak, bool hasHistory
+ bool isLoading, Language language, List<Word> storedWords, List<Training> storedTrainings, int wordCount, Map<WordFilter, int> filterCounts, List<Training> trainings, Set<String> doneTodayIds, int todayWeekday, int streak, bool hasHistory
 });
 
 
@@ -328,14 +328,15 @@ class _$TrainingStateCopyWithImpl<$Res>
 
 /// Create a copy of TrainingState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? language = null,Object? storedWords = null,Object? storedTrainings = null,Object? wordCount = null,Object? trainings = null,Object? doneTodayIds = null,Object? todayWeekday = null,Object? streak = null,Object? hasHistory = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? language = null,Object? storedWords = null,Object? storedTrainings = null,Object? wordCount = null,Object? filterCounts = null,Object? trainings = null,Object? doneTodayIds = null,Object? todayWeekday = null,Object? streak = null,Object? hasHistory = null,}) {
   return _then(TrainingState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as Language,storedWords: null == storedWords ? _self.storedWords : storedWords // ignore: cast_nullable_to_non_nullable
 as List<Word>,storedTrainings: null == storedTrainings ? _self.storedTrainings : storedTrainings // ignore: cast_nullable_to_non_nullable
 as List<Training>,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
-as int,trainings: null == trainings ? _self.trainings : trainings // ignore: cast_nullable_to_non_nullable
+as int,filterCounts: null == filterCounts ? _self.filterCounts : filterCounts // ignore: cast_nullable_to_non_nullable
+as Map<WordFilter, int>,trainings: null == trainings ? _self.trainings : trainings // ignore: cast_nullable_to_non_nullable
 as List<Training>,doneTodayIds: null == doneTodayIds ? _self.doneTodayIds : doneTodayIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,todayWeekday: null == todayWeekday ? _self.todayWeekday : todayWeekday // ignore: cast_nullable_to_non_nullable
 as int,streak: null == streak ? _self.streak : streak // ignore: cast_nullable_to_non_nullable
@@ -425,10 +426,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  Language language,  List<Word> storedWords,  List<Training> storedTrainings,  int wordCount,  List<Training> trainings,  Set<String> doneTodayIds,  int todayWeekday,  int streak,  bool hasHistory)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  Language language,  List<Word> storedWords,  List<Training> storedTrainings,  int wordCount,  Map<WordFilter, int> filterCounts,  List<Training> trainings,  Set<String> doneTodayIds,  int todayWeekday,  int streak,  bool hasHistory)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TrainingState() when $default != null:
-return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTrainings,_that.wordCount,_that.trainings,_that.doneTodayIds,_that.todayWeekday,_that.streak,_that.hasHistory);case _:
+return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTrainings,_that.wordCount,_that.filterCounts,_that.trainings,_that.doneTodayIds,_that.todayWeekday,_that.streak,_that.hasHistory);case _:
   return orElse();
 
 }
@@ -446,10 +447,10 @@ return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTra
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  Language language,  List<Word> storedWords,  List<Training> storedTrainings,  int wordCount,  List<Training> trainings,  Set<String> doneTodayIds,  int todayWeekday,  int streak,  bool hasHistory)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  Language language,  List<Word> storedWords,  List<Training> storedTrainings,  int wordCount,  Map<WordFilter, int> filterCounts,  List<Training> trainings,  Set<String> doneTodayIds,  int todayWeekday,  int streak,  bool hasHistory)  $default,) {final _that = this;
 switch (_that) {
 case _TrainingState():
-return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTrainings,_that.wordCount,_that.trainings,_that.doneTodayIds,_that.todayWeekday,_that.streak,_that.hasHistory);case _:
+return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTrainings,_that.wordCount,_that.filterCounts,_that.trainings,_that.doneTodayIds,_that.todayWeekday,_that.streak,_that.hasHistory);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -466,10 +467,10 @@ return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTra
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  Language language,  List<Word> storedWords,  List<Training> storedTrainings,  int wordCount,  List<Training> trainings,  Set<String> doneTodayIds,  int todayWeekday,  int streak,  bool hasHistory)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  Language language,  List<Word> storedWords,  List<Training> storedTrainings,  int wordCount,  Map<WordFilter, int> filterCounts,  List<Training> trainings,  Set<String> doneTodayIds,  int todayWeekday,  int streak,  bool hasHistory)?  $default,) {final _that = this;
 switch (_that) {
 case _TrainingState() when $default != null:
-return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTrainings,_that.wordCount,_that.trainings,_that.doneTodayIds,_that.todayWeekday,_that.streak,_that.hasHistory);case _:
+return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTrainings,_that.wordCount,_that.filterCounts,_that.trainings,_that.doneTodayIds,_that.todayWeekday,_that.streak,_that.hasHistory);case _:
   return null;
 
 }
@@ -481,7 +482,7 @@ return $default(_that.isLoading,_that.language,_that.storedWords,_that.storedTra
 
 
 class _TrainingState implements TrainingState {
-  const _TrainingState({this.isLoading = true, this.language = Language.english,  List<Word> storedWords = const <Word>[],  List<Training> storedTrainings = const <Training>[], this.wordCount = 0,  List<Training> trainings = const <Training>[],  Set<String> doneTodayIds = const <String>{}, this.todayWeekday = 0, this.streak = 0, this.hasHistory = false}): _storedWords = storedWords,_storedTrainings = storedTrainings,_trainings = trainings,_doneTodayIds = doneTodayIds;
+  const _TrainingState({this.isLoading = true, this.language = Language.english,  List<Word> storedWords = const <Word>[],  List<Training> storedTrainings = const <Training>[], this.wordCount = 0,  Map<WordFilter, int> filterCounts = const <WordFilter, int>{},  List<Training> trainings = const <Training>[],  Set<String> doneTodayIds = const <String>{}, this.todayWeekday = 0, this.streak = 0, this.hasHistory = false}): _storedWords = storedWords,_storedTrainings = storedTrainings,_filterCounts = filterCounts,_trainings = trainings,_doneTodayIds = doneTodayIds;
   
 
 @override@JsonKey() final  bool isLoading;
@@ -501,6 +502,13 @@ class _TrainingState implements TrainingState {
 }
 
 @override@JsonKey() final  int wordCount;
+ final  Map<WordFilter, int> _filterCounts;
+@override@JsonKey() Map<WordFilter, int> get filterCounts {
+  if (_filterCounts is EqualUnmodifiableMapView) return _filterCounts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_filterCounts);
+}
+
  final  List<Training> _trainings;
 @override@JsonKey() List<Training> get trainings {
   if (_trainings is EqualUnmodifiableListView) return _trainings;
@@ -529,18 +537,18 @@ _$TrainingStateCopyWith<_TrainingState> get copyWith => __$TrainingStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrainingState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.storedWords, _storedWords)&&const DeepCollectionEquality().equals(other.storedTrainings, _storedTrainings)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount)&&const DeepCollectionEquality().equals(other.trainings, _trainings)&&const DeepCollectionEquality().equals(other.doneTodayIds, _doneTodayIds)&&(identical(other.todayWeekday, todayWeekday) || other.todayWeekday == todayWeekday)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.hasHistory, hasHistory) || other.hasHistory == hasHistory));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrainingState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.storedWords, _storedWords)&&const DeepCollectionEquality().equals(other.storedTrainings, _storedTrainings)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount)&&const DeepCollectionEquality().equals(other.filterCounts, _filterCounts)&&const DeepCollectionEquality().equals(other.trainings, _trainings)&&const DeepCollectionEquality().equals(other.doneTodayIds, _doneTodayIds)&&(identical(other.todayWeekday, todayWeekday) || other.todayWeekday == todayWeekday)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.hasHistory, hasHistory) || other.hasHistory == hasHistory));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,isLoading,language,const DeepCollectionEquality().hash(_storedWords),const DeepCollectionEquality().hash(_storedTrainings),wordCount,const DeepCollectionEquality().hash(_trainings),const DeepCollectionEquality().hash(_doneTodayIds),todayWeekday,streak,hasHistory);
+    return Object.hash(runtimeType,isLoading,language,const DeepCollectionEquality().hash(_storedWords),const DeepCollectionEquality().hash(_storedTrainings),wordCount,const DeepCollectionEquality().hash(_filterCounts),const DeepCollectionEquality().hash(_trainings),const DeepCollectionEquality().hash(_doneTodayIds),todayWeekday,streak,hasHistory);
 }
 
 @override
 String toString() {
-    return 'TrainingState(isLoading: $isLoading, language: $language, storedWords: $storedWords, storedTrainings: $storedTrainings, wordCount: $wordCount, trainings: $trainings, doneTodayIds: $doneTodayIds, todayWeekday: $todayWeekday, streak: $streak, hasHistory: $hasHistory)';
+    return 'TrainingState(isLoading: $isLoading, language: $language, storedWords: $storedWords, storedTrainings: $storedTrainings, wordCount: $wordCount, filterCounts: $filterCounts, trainings: $trainings, doneTodayIds: $doneTodayIds, todayWeekday: $todayWeekday, streak: $streak, hasHistory: $hasHistory)';
 }
 
 
@@ -551,7 +559,7 @@ abstract mixin class _$TrainingStateCopyWith<$Res> implements $TrainingStateCopy
   factory _$TrainingStateCopyWith(_TrainingState value, $Res Function(_TrainingState) _then) = __$TrainingStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoading, Language language, List<Word> storedWords, List<Training> storedTrainings, int wordCount, List<Training> trainings, Set<String> doneTodayIds, int todayWeekday, int streak, bool hasHistory
+ bool isLoading, Language language, List<Word> storedWords, List<Training> storedTrainings, int wordCount, Map<WordFilter, int> filterCounts, List<Training> trainings, Set<String> doneTodayIds, int todayWeekday, int streak, bool hasHistory
 });
 
 
@@ -568,14 +576,15 @@ class __$TrainingStateCopyWithImpl<$Res>
 
 /// Create a copy of TrainingState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? language = null,Object? storedWords = null,Object? storedTrainings = null,Object? wordCount = null,Object? trainings = null,Object? doneTodayIds = null,Object? todayWeekday = null,Object? streak = null,Object? hasHistory = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? language = null,Object? storedWords = null,Object? storedTrainings = null,Object? wordCount = null,Object? filterCounts = null,Object? trainings = null,Object? doneTodayIds = null,Object? todayWeekday = null,Object? streak = null,Object? hasHistory = null,}) {
   return _then(_TrainingState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as Language,storedWords: null == storedWords ? _self._storedWords : storedWords // ignore: cast_nullable_to_non_nullable
 as List<Word>,storedTrainings: null == storedTrainings ? _self._storedTrainings : storedTrainings // ignore: cast_nullable_to_non_nullable
 as List<Training>,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
-as int,trainings: null == trainings ? _self._trainings : trainings // ignore: cast_nullable_to_non_nullable
+as int,filterCounts: null == filterCounts ? _self._filterCounts : filterCounts // ignore: cast_nullable_to_non_nullable
+as Map<WordFilter, int>,trainings: null == trainings ? _self._trainings : trainings // ignore: cast_nullable_to_non_nullable
 as List<Training>,doneTodayIds: null == doneTodayIds ? _self._doneTodayIds : doneTodayIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,todayWeekday: null == todayWeekday ? _self.todayWeekday : todayWeekday // ignore: cast_nullable_to_non_nullable
 as int,streak: null == streak ? _self.streak : streak // ignore: cast_nullable_to_non_nullable

@@ -8,6 +8,7 @@ abstract class TrainingState with _$TrainingState {
     @Default(<Word>[]) List<Word> storedWords,
     @Default(<Training>[]) List<Training> storedTrainings,
     @Default(0) int wordCount,
+    @Default(<WordFilter, int>{}) Map<WordFilter, int> filterCounts,
     @Default(<Training>[]) List<Training> trainings,
     @Default(<String>{}) Set<String> doneTodayIds,
     @Default(0) int todayWeekday,

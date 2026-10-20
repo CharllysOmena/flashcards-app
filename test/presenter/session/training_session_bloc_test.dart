@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flashcards/domain/entities/language.dart';
 import 'package:flashcards/domain/entities/word.dart';
+import 'package:flashcards/domain/entities/word_filter.dart';
 import 'package:flashcards/presenter/session/bloc/training_session_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -34,13 +35,13 @@ void main() {
   );
 
   List<Word> queue() => bloc.state.maybeWhen(
-    inProgress: (words, _, _, _, _) => words,
+    inProgress: (words, _, _, _, _, _) => words,
     orElse: () => fail('not in progress: ${bloc.state}'),
   );
 
   ({int index, bool isFlipped, List<bool> answers, String? trainingId})
   progress() => bloc.state.maybeWhen(
-    inProgress: (_, index, isFlipped, answers, trainingId) => (
+    inProgress: (_, index, isFlipped, answers, trainingId, _) => (
       index: index,
       isFlipped: isFlipped,
       answers: answers,
@@ -216,7 +217,7 @@ void main() {
     await pumpEventQueue();
     expect(
       bloc.state.maybeWhen(
-        inProgress: (_, _, isFlipped, _, _) => isFlipped,
+        inProgress: (_, _, isFlipped, _, _, _) => isFlipped,
         orElse: () => null,
       ),
       isTrue,
@@ -226,7 +227,7 @@ void main() {
     await pumpEventQueue();
     expect(
       bloc.state.maybeWhen(
-        inProgress: (_, _, isFlipped, _, _) => isFlipped,
+        inProgress: (_, _, isFlipped, _, _, _) => isFlipped,
         orElse: () => null,
       ),
       isFalse,
@@ -273,7 +274,7 @@ void main() {
     expect(byId.values.whereType<WordResult>(), hasLength(3));
 
     bloc.state.maybeWhen(
-      finished: (total, remembered, toReview, streak, lastDays, trainingId) {
+      finished: (total, remembered, toReview, streak, lastDays, trainingId, _) {
         expect(total, 3);
         expect(remembered, 2);
         expect(toReview, [trained[1]]);
@@ -320,5 +321,93 @@ void main() {
     expect(progress().index, 0);
     expect(progress().answers, isEmpty);
     expect(progress().trainingId, 'three');
+  });
+
+  group('filter', () {
+    setUp(() {
+      words.store.replace([
+        buildWord('wrong1', lastResult: WordResult.forgotten),
+        buildWord('wrong2', lastResult: WordResult.forgotten),
+        buildWord('known', lastResult: WordResult.remembered),
+        buildWord('new1'),
+        buildWord(
+          'es-wrong',
+          lastResult: WordResult.forgotten,
+          language: Language.spanish,
+        ),
+      ]);
+    });
+
+    Set<String> ids() => queue().map((word) => word.id).toSet();
+
+    test('forgotten trains only words missed last time', () async {
+      bloc.add(
+        const TrainingSessionEvent.started(filter: WordFilter.forgotten),
+      );
+      await pumpEventQueue();
+      expect(ids(), {'wrong1', 'wrong2'});
+    });
+
+    test('unseen trains only words never trained', () async {
+      bloc.add(const TrainingSessionEvent.started(filter: WordFilter.unseen));
+      await pumpEventQueue();
+      expect(ids(), {'new1'});
+    });
+
+    test('a scheduled training ignores the filter', () async {
+      bloc.add(
+        const TrainingSessionEvent.started(
+          trainingId: 'many',
+          filter: WordFilter.unseen,
+        ),
+      );
+      await pumpEventQueue();
+      expect(ids(), {'wrong1', 'wrong2', 'known', 'new1'});
+      expect(
+        bloc.state.maybeWhen(
+          inProgress: (_, _, _, _, _, filter) => filter,
+          orElse: () => null,
+        ),
+        WordFilter.all,
+      );
+    });
+
+    test('a filter without words is empty and names the filter', () async {
+      words.store.replace([
+        buildWord('known', lastResult: WordResult.remembered),
+      ]);
+      bloc.add(
+        const TrainingSessionEvent.started(filter: WordFilter.forgotten),
+      );
+      await pumpEventQueue();
+      expect(
+        bloc.state,
+        const TrainingSessionState.empty(
+          language: Language.english,
+          filter: WordFilter.forgotten,
+        ),
+      );
+    });
+
+    test('without any word the filter is not reported', () async {
+      words.store.replace([]);
+      bloc.add(const TrainingSessionEvent.started(filter: WordFilter.unseen));
+      await pumpEventQueue();
+      expect(bloc.state, const TrainingSessionState.empty());
+    });
+
+    test('restarted keeps the filter and drops words now remembered', () async {
+      bloc.add(
+        const TrainingSessionEvent.started(filter: WordFilter.forgotten),
+      );
+      await pumpEventQueue();
+      final first = queue().first.id;
+      await answer(true);
+      await answer(false);
+
+      bloc.add(const TrainingSessionEvent.restarted());
+      await pumpEventQueue();
+      expect(ids(), {'wrong1', 'wrong2'}.difference({first}));
+    });
   });
 }

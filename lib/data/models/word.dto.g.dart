@@ -16,6 +16,16 @@ _WordDto _$WordDtoFromJson(Map<String, dynamic> json) => _WordDto(
       Language.english,
   wordClass: $enumDecodeNullable(_$WordClassEnumMap, json['wordClass']),
   lastResult: $enumDecodeNullable(_$WordResultEnumMap, json['lastResult']),
+  timesSeen: (json['timesSeen'] as num?)?.toInt() ?? 0,
+  timesForgotten: (json['timesForgotten'] as num?)?.toInt() ?? 0,
+  recentResults:
+      (json['recentResults'] as List<dynamic>?)
+          ?.map((e) => $enumDecode(_$WordResultEnumMap, e))
+          .toList() ??
+      const <WordResult>[],
+  lastTrainedAt: json['lastTrainedAt'] == null
+      ? null
+      : DateTime.parse(json['lastTrainedAt'] as String),
 );
 
 Map<String, dynamic> _$WordDtoToJson(_WordDto instance) => <String, dynamic>{
@@ -26,6 +36,12 @@ Map<String, dynamic> _$WordDtoToJson(_WordDto instance) => <String, dynamic>{
   'language': _$LanguageEnumMap[instance.language]!,
   'wordClass': _$WordClassEnumMap[instance.wordClass],
   'lastResult': _$WordResultEnumMap[instance.lastResult],
+  'timesSeen': instance.timesSeen,
+  'timesForgotten': instance.timesForgotten,
+  'recentResults': instance.recentResults
+      .map((e) => _$WordResultEnumMap[e]!)
+      .toList(),
+  'lastTrainedAt': instance.lastTrainedAt?.toIso8601String(),
 };
 
 const _$LanguageEnumMap = {

@@ -36,14 +36,14 @@ class FakeWordRepository implements WordRepository {
       store.replace(store.items.where((word) => word.id != id).toList());
 
   @override
-  Future<void> saveResults(Map<String, WordResult> results) async =>
-      store.replace(
-        store.items
-            .map(
-              (word) => results.containsKey(word.id)
-                  ? word.copyWith(lastResult: results[word.id])
-                  : word,
-            )
-            .toList(),
-      );
+  Future<void> saveResults(
+    Map<String, WordResult> results, {
+    required DateTime at,
+  }) async => store.replace([
+    for (final word in store.items)
+      if (results[word.id] case final result?)
+        word.withResult(result, at)
+      else
+        word,
+  ]);
 }

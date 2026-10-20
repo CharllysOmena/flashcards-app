@@ -28,5 +28,21 @@ abstract class Word with _$Word {
     required Language language,
     WordClass? wordClass,
     WordResult? lastResult,
+    @Default(0) int timesSeen,
+    @Default(0) int timesForgotten,
+    @Default(<WordResult>[]) List<WordResult> recentResults,
+    DateTime? lastTrainedAt,
   }) = _Word;
+}
+
+const recentResultsKept = 5;
+
+extension WordTraining on Word {
+  Word withResult(WordResult result, DateTime at) => copyWith(
+    lastResult: result,
+    timesSeen: timesSeen + 1,
+    timesForgotten: timesForgotten + (result == WordResult.forgotten ? 1 : 0),
+    recentResults: [result, ...recentResults].take(recentResultsKept).toList(),
+    lastTrainedAt: at,
+  );
 }

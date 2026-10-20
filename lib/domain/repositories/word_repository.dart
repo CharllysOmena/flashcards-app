@@ -11,5 +11,8 @@ abstract class WordRepository {
 
   Future<void> delete(String id);
 
-  Future<void> saveResults(Map<String, WordResult> results);
+  Future<void> saveResults(
+    Map<String, WordResult> results, {
+    required DateTime at,
+  });
 }

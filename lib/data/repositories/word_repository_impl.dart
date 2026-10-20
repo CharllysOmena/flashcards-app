@@ -49,16 +49,17 @@ class WordRepositoryImpl implements WordRepository {
   }
 
   @override
-  Future<void> saveResults(Map<String, WordResult> results) async {
+  Future<void> saveResults(
+    Map<String, WordResult> results, {
+    required DateTime at,
+  }) async {
     final words = await _store.read();
-    await _store.write(
-      words
-          .map(
-            (word) => results.containsKey(word.id)
-                ? word.copyWith(lastResult: results[word.id])
-                : word,
-          )
-          .toList(),
-    );
+    await _store.write([
+      for (final word in words)
+        if (results[word.id] case final result?)
+          word.withResult(result, at)
+        else
+          word,
+    ]);
   }
 }

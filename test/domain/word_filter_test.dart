@@ -9,6 +9,11 @@ void main() {
   final remembered = buildWord('2', lastResult: WordResult.remembered);
   final unseen = buildWord('3');
 
+  test('recommended counts at most one session', () {
+    final many = [for (var i = 0; i < 25; i++) buildWord('$i')];
+    expect(countWordsByFilter(many)[WordFilter.recommended], 10);
+  });
+
   test('all matches every word', () {
     expect(
       [forgotten, remembered, unseen].every(WordFilter.all.matches),
@@ -31,6 +36,7 @@ void main() {
   test('countWordsByFilter counts each filter', () {
     expect(countWordsByFilter([forgotten, remembered, unseen, unseen]), {
       WordFilter.all: 4,
+      WordFilter.recommended: 4,
       WordFilter.forgotten: 1,
       WordFilter.unseen: 2,
     });

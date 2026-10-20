@@ -30,6 +30,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('O que você quer treinar?'), findsOneWidget);
     expect(find.text('Todas'), findsOneWidget);
+    expect(find.text('Recomendadas'), findsOneWidget);
     expect(find.text('Erradas'), findsOneWidget);
     expect(find.text('Novas'), findsOneWidget);
 
@@ -60,6 +61,7 @@ void main() {
     await tester.tap(find.text('Começar treino'));
     await tester.pumpAndSettle();
     expect(option(tester, 'all').enabled, isTrue);
+    expect(option(tester, 'recommended').enabled, isTrue);
     expect(option(tester, 'forgotten').enabled, isFalse);
     expect(option(tester, 'unseen').enabled, isFalse);
   });

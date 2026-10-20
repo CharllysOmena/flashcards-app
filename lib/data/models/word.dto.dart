@@ -17,6 +17,10 @@ abstract class WordDto with _$WordDto {
     @Default(Language.english) Language language,
     WordClass? wordClass,
     WordResult? lastResult,
+    @Default(0) int timesSeen,
+    @Default(0) int timesForgotten,
+    @Default(<WordResult>[]) List<WordResult> recentResults,
+    DateTime? lastTrainedAt,
   }) = _WordDto;
 
   factory WordDto.fromJson(Map<String, dynamic> json) =>
@@ -30,15 +34,26 @@ abstract class WordDto with _$WordDto {
     language: word.language,
     wordClass: word.wordClass,
     lastResult: word.lastResult,
+    timesSeen: word.timesSeen,
+    timesForgotten: word.timesForgotten,
+    recentResults: word.recentResults,
+    lastTrainedAt: word.lastTrainedAt,
   );
 
-  Word toEntity() => Word(
-    id: id,
-    term: term,
-    translation: translation,
-    createdAt: createdAt,
-    language: language,
-    wordClass: wordClass,
-    lastResult: lastResult,
-  );
+  Word toEntity() {
+    final legacy = timesSeen == 0 ? lastResult : null;
+    return Word(
+      id: id,
+      term: term,
+      translation: translation,
+      createdAt: createdAt,
+      language: language,
+      wordClass: wordClass,
+      lastResult: lastResult,
+      timesSeen: legacy == null ? timesSeen : 1,
+      timesForgotten: legacy == WordResult.forgotten ? 1 : timesForgotten,
+      recentResults: legacy == null ? recentResults : [legacy],
+      lastTrainedAt: lastTrainedAt,
+    );
+  }
 }

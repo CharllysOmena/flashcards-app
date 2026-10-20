@@ -134,6 +134,7 @@ void main() {
     await pumpEventQueue();
     expect(bloc.state.filterCounts, {
       WordFilter.all: 4,
+      WordFilter.recommended: 4,
       WordFilter.forgotten: 1,
       WordFilter.unseen: 2,
     });
@@ -142,6 +143,7 @@ void main() {
     await pumpEventQueue();
     expect(bloc.state.filterCounts, {
       WordFilter.all: 1,
+      WordFilter.recommended: 1,
       WordFilter.forgotten: 0,
       WordFilter.unseen: 1,
     });

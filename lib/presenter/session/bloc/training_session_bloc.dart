@@ -10,6 +10,7 @@ import 'package:flashcards/domain/repositories/training_record_repository.dart';
 import 'package:flashcards/domain/repositories/word_repository.dart';
 import 'package:flashcards/domain/services/clock.dart';
 import 'package:flashcards/domain/usecases/calculate_streak.dart';
+import 'package:flashcards/domain/usecases/recommend_words.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -70,10 +71,12 @@ class TrainingSessionBloc
       for (final word in languageWords)
         if (wordClass == null || word.wordClass == wordClass) word,
     ];
-    final words = [
-      for (final word in classWords)
-        if (filter.matches(word)) word,
-    ]..shuffle(_random);
+    final words = filter == WordFilter.recommended
+        ? recommendWords(classWords, _clock(), _random)
+        : ([
+            for (final word in classWords)
+              if (filter.matches(word)) word,
+          ]..shuffle(_random));
     if (words.isEmpty) {
       emit(
         TrainingSessionState.empty(
@@ -175,7 +178,7 @@ class TrainingSessionBloc
     await _wordRepository.saveResults({
       for (var i = 0; i < words.length; i++)
         words[i].id: answers[i] ? WordResult.remembered : WordResult.forgotten,
-    });
+    }, at: _clock());
     final days = await _historyRepository.getAll();
     final today = dateOnly(_clock());
     final trainedDates = days.map((day) => dateOnly(day.date)).toSet();

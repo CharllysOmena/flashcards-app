@@ -8,8 +8,10 @@
 Verso — app Flutter de flashcards de vocabulário, 100% local (sem backend, sem
 conta, sem analytics). O usuário cadastra palavras com tradução, idioma
 (`Language`, lista fixa) e classe gramatical opcional (`WordClass`, lista fixa),
-treina virando cards (o treino manual filtra por `WordFilter`: todas, erradas
-na última vez ou nunca treinadas, pelo `Word.lastResult`) e agenda treinos (`Training`: horário, dias, quantidade,
+treina virando cards (o treino manual pergunta o `WordFilter`: todas,
+recomendadas, erradas na última vez ou nunca treinadas; cada palavra guarda
+contadores de vezes vista/errada e os últimos resultados, e
+`recommendWords` pontua as que mais erra) e agenda treinos (`Training`: horário, dias, quantidade,
 idioma e classe ou geral) que avisam por notificação local. Um idioma ativo
 global (`LanguageRepository`, trocado pelo `LanguageSwitcher` no topo das abas)
 filtra a lista de palavras, o treino manual e os treinos agendados; palavras e
@@ -324,6 +326,8 @@ dart run flutter_native_splash:create            # regenerar splash
 - Dias "perdidos" de um treino são calculados pela agenda atual: editar os dias
   da semana reescreve o histórico passado
 - Palavras sem classe só entram em treinos gerais
+- "Recomendadas" usa pesos fixos em `recommend_words.dart` (sem ajuste por
+  usuário); palavras treinadas antes dos contadores só têm o último resultado
 - "Salvar e adicionar outra" (com Desfazer) do design não foi implementado
 - Sem tema escuro
 - O `build_runner` atual ignora `--delete-conflicting-outputs` (apenas emite aviso)

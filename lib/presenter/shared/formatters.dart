@@ -22,6 +22,7 @@ String formatDayCount(int count) => count == 1 ? '1 dia' : '$count dias';
 
 String wordFilterLabel(WordFilter filter) => switch (filter) {
   WordFilter.all => 'Todas',
+  WordFilter.recommended => 'Recomendadas',
   WordFilter.forgotten => 'Erradas',
   WordFilter.unseen => 'Novas',
 };

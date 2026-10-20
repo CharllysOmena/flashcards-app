@@ -103,6 +103,7 @@ class _FilterOption extends StatelessWidget {
 
 String _description(WordFilter filter) => switch (filter) {
   WordFilter.all => 'Todas as palavras do idioma',
+  WordFilter.recommended => 'As que você mais erra e as que não vê há tempo',
   WordFilter.forgotten => 'As que você não lembrou da última vez',
   WordFilter.unseen => 'As que ainda não foram treinadas',
 };

@@ -67,12 +67,62 @@ void main() {
     await repository.saveResults({
       '1': WordResult.remembered,
       '2': WordResult.forgotten,
-    });
+    }, at: fixedNow);
 
     final byId = {for (final word in await repository.getAll()) word.id: word};
     expect(byId['1']!.lastResult, WordResult.remembered);
     expect(byId['2']!.lastResult, WordResult.forgotten);
     expect(byId['3']!.lastResult, isNull);
+  });
+
+  test('saveResults accumulates the training stats', () async {
+    await repository.save(buildWord('1'));
+    for (final result in [
+      WordResult.forgotten,
+      WordResult.remembered,
+      WordResult.forgotten,
+      WordResult.forgotten,
+      WordResult.remembered,
+      WordResult.forgotten,
+    ]) {
+      await repository.saveResults({'1': result}, at: fixedNow);
+    }
+
+    final word = (await WordRepositoryImpl(preferences).getById('1'))!;
+    expect(word.timesSeen, 6);
+    expect(word.timesForgotten, 4);
+    expect(word.recentResults, [
+      WordResult.forgotten,
+      WordResult.remembered,
+      WordResult.forgotten,
+      WordResult.forgotten,
+      WordResult.remembered,
+    ]);
+    expect(word.lastTrainedAt, fixedNow);
+  });
+
+  test('legacy words seed the stats from the last result', () async {
+    preferences.values[WordRepositoryImpl.storageKey] = jsonEncode([
+      {
+        'id': 'wrong',
+        'term': 'a',
+        'translation': 'b',
+        'createdAt': '2026-10-01T00:00:00.000',
+        'lastResult': 'forgotten',
+      },
+      {
+        'id': 'new',
+        'term': 'c',
+        'translation': 'd',
+        'createdAt': '2026-10-01T00:00:00.000',
+      },
+    ]);
+    final byId = {for (final word in await repository.getAll()) word.id: word};
+    expect(byId['wrong']!.timesSeen, 1);
+    expect(byId['wrong']!.timesForgotten, 1);
+    expect(byId['wrong']!.recentResults, [WordResult.forgotten]);
+    expect(byId['new']!.timesSeen, 0);
+    expect(byId['new']!.recentResults, isEmpty);
   });
 
   test('persists the word class', () async {
@@ -102,9 +152,17 @@ void main() {
   });
 
   test('a new instance reads what another one persisted', () async {
-    await repository.save(buildWord('1', lastResult: WordResult.forgotten));
+    final word = buildWord(
+      '1',
+      lastResult: WordResult.forgotten,
+      timesSeen: 3,
+      timesForgotten: 2,
+      recentResults: const [WordResult.forgotten, WordResult.remembered],
+      lastTrainedAt: fixedNow,
+    );
+    await repository.save(word);
     final words = await WordRepositoryImpl(preferences).getAll();
-    expect(words.single, buildWord('1', lastResult: WordResult.forgotten));
+    expect(words.single, word);
   });
 
   test('watchAll emits the current list and every mutation', () async {

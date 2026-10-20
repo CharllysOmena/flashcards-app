@@ -15,6 +15,10 @@ Word buildWord(
   WordClass? wordClass = WordClass.noun,
   WordResult? lastResult,
   Language language = Language.english,
+  int timesSeen = 0,
+  int timesForgotten = 0,
+  List<WordResult> recentResults = const [],
+  DateTime? lastTrainedAt,
 }) => Word(
   id: id,
   term: term ?? 'term-$id',
@@ -23,6 +27,10 @@ Word buildWord(
   language: language,
   wordClass: wordClass,
   lastResult: lastResult,
+  timesSeen: timesSeen,
+  timesForgotten: timesForgotten,
+  recentResults: recentResults,
+  lastTrainedAt: lastTrainedAt,
 );
 
 Training buildTraining(

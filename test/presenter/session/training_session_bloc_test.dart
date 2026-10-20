@@ -410,4 +410,48 @@ void main() {
       expect(ids(), {'wrong1', 'wrong2'}.difference({first}));
     });
   });
+
+  group('recommended', () {
+    test('trains the most missed words up to one session', () async {
+      final known = [
+        for (var i = 0; i < 12; i++)
+          buildWord(
+            'known$i',
+            timesSeen: 6,
+            recentResults: const [WordResult.remembered],
+            lastTrainedAt: fixedNow,
+          ),
+      ];
+      final missed = [
+        for (var i = 0; i < 3; i++)
+          buildWord(
+            'missed$i',
+            timesSeen: 4,
+            timesForgotten: 3,
+            recentResults: const [WordResult.forgotten, WordResult.forgotten],
+            lastTrainedAt: fixedNow,
+          ),
+      ];
+      words.store.replace([...known, ...missed]);
+      bloc.add(
+        const TrainingSessionEvent.started(filter: WordFilter.recommended),
+      );
+      await pumpEventQueue();
+      expect(queue(), hasLength(10));
+      expect(queue().toSet().containsAll(missed), isTrue);
+    });
+
+    test('finishing records the stats of each word', () async {
+      words.store.replace([buildWord('1')]);
+      bloc.add(const TrainingSessionEvent.started());
+      await pumpEventQueue();
+      await answer(false);
+
+      final word = words.words.single;
+      expect(word.timesSeen, 1);
+      expect(word.timesForgotten, 1);
+      expect(word.recentResults, [WordResult.forgotten]);
+      expect(word.lastTrainedAt, fixedNow);
+    });
+  });
 }

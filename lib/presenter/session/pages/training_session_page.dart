@@ -271,6 +271,7 @@ String _emptyMessage(
     case WordFilter.unseen:
       return 'Todas as palavras$inLanguage já foram treinadas.';
     case WordFilter.all:
+    case WordFilter.recommended:
       break;
   }
   if (wordClass != null) {

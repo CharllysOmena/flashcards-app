@@ -1,11 +1,11 @@
 {
-    "name": "flashcards",
-    "short_name": "flashcards",
+    "name": "Verso",
+    "short_name": "Verso",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#EEF1EC",
+    "theme_color": "#223B33",
+    "description": "Verso — flashcards de vocabulário, 100% local.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
